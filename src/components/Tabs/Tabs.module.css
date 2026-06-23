@@ -1,0 +1,75 @@
+/* M/W Design System — Tabs */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* --- Tab list (navigation bar) --- */
+.list {
+  display: flex;
+  align-items: flex-end;
+  border-bottom: var(--mw-border-width) solid var(--mw-color-gray-light);
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- Individual tab --- */
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--mw-space-3) var(--mw-space-5);
+  font-family: var(--mw-font-body);
+  font-size: var(--mw-font-size-md);
+  font-weight: var(--mw-font-weight-regular);
+  line-height: var(--mw-line-height-body);
+  color: var(--mw-color-gray);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  white-space: nowrap;
+  outline: none;
+  transition:
+    color var(--mw-duration) var(--mw-easing),
+    border-color var(--mw-duration) var(--mw-easing);
+}
+
+.tab:hover:not([data-disabled]) {
+  color: var(--mw-color-black);
+}
+
+.tab[data-selected] {
+  color: var(--mw-color-black);
+  font-weight: var(--mw-font-weight-bold);
+  border-bottom-color: var(--mw-color-black);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--mw-color-accent);
+  outline-offset: -2px;
+  border-radius: 2px;
+}
+
+.tab[data-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --- Panel --- */
+.panel {
+  padding-top: var(--mw-space-6);
+  font-family: var(--mw-font-body);
+  font-size: var(--mw-font-size-md);
+  line-height: var(--mw-line-height-body);
+  color: var(--mw-color-black);
+  outline: none;
+}

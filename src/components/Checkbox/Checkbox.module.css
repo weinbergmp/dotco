@@ -1,0 +1,62 @@
+/* M/W Design System — Checkbox */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mw-space-3);
+  cursor: pointer;
+  user-select: none;
+}
+
+.control {
+  width: 18px;
+  height: 18px;
+  border: var(--mw-border-width) solid var(--mw-color-gray);
+  border-radius: var(--mw-radius-md);
+  background-color: var(--mw-color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background-color var(--mw-duration) var(--mw-easing),
+    border-color var(--mw-duration) var(--mw-easing);
+}
+
+.control[data-checked] {
+  background-color: var(--mw-color-black);
+  border-color: var(--mw-color-black);
+}
+
+.control[data-indeterminate] {
+  background-color: var(--mw-color-accent);
+  border-color: var(--mw-color-accent);
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--mw-color-accent);
+  outline-offset: 2px;
+}
+
+.control[data-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Checkmark icon */
+.indicator {
+  display: none;
+  color: var(--mw-color-white);
+}
+
+.control[data-checked] .indicator,
+.control[data-indeterminate] .indicator {
+  display: flex;
+}
+
+.label {
+  font-family: var(--mw-font-body);
+  font-size: var(--mw-font-size-md);
+  line-height: var(--mw-line-height-body);
+  color: var(--mw-color-black);
+}

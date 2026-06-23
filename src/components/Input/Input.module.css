@@ -1,0 +1,72 @@
+/* M/W Design System — Input (via Field) */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mw-space-2);
+  width: 100%;
+}
+
+.label {
+  font-family: var(--mw-font-body);
+  font-size: var(--mw-font-size-sm);
+  font-weight: var(--mw-font-weight-bold);
+  line-height: var(--mw-line-height-meta);
+  color: var(--mw-color-black);
+}
+
+.input {
+  font-family: var(--mw-font-body);
+  font-size: var(--mw-font-size-md);
+  font-weight: var(--mw-font-weight-regular);
+  line-height: var(--mw-line-height-body);
+  color: var(--mw-color-black);
+  background-color: var(--mw-color-white);
+
+  width: 100%;
+  padding: 0.65em 0.9em;
+  border: var(--mw-border-width) solid var(--mw-color-gray);
+  border-radius: var(--mw-radius-md);
+  outline: none;
+
+  transition:
+    border-color var(--mw-duration) var(--mw-easing),
+    box-shadow var(--mw-duration) var(--mw-easing);
+
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--mw-color-gray);
+}
+
+.input:focus {
+  border-color: var(--mw-color-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mw-color-accent) 20%, transparent);
+}
+
+.input[data-field~='invalid']:not(:focus) {
+  border-color: hsl(0, 70%, 50%);
+}
+
+.input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background-color: var(--mw-color-gray-light);
+}
+
+/* --- Description & error --- */
+.description {
+  font-family: var(--mw-font-body);
+  font-size: var(--mw-font-size-sm);
+  line-height: var(--mw-line-height-meta);
+  color: var(--mw-color-gray);
+}
+
+.error {
+  font-family: var(--mw-font-body);
+  font-size: var(--mw-font-size-sm);
+  line-height: var(--mw-line-height-meta);
+  color: hsl(0, 70%, 45%);
+}
