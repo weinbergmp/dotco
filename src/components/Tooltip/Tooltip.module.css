@@ -1,0 +1,29 @@
+/* M/W Design System — Tooltip */
+
+.positioner {
+  z-index: var(--mw-z-tooltip);
+}
+
+.popup {
+  max-width: 260px;
+  padding: var(--mw-space-2) var(--mw-space-3);
+  background-color: var(--mw-color-black);
+  color: var(--mw-color-white);
+  font-family: var(--mw-font-body);
+  font-size: var(--mw-font-size-sm);
+  line-height: var(--mw-line-height-meta);
+  border-radius: var(--mw-radius-md);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.15);
+  pointer-events: none;
+  transform-origin: var(--transform-origin);
+
+  transition:
+    opacity var(--mw-duration) var(--mw-easing),
+    transform var(--mw-duration) var(--mw-easing);
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
