@@ -1,0 +1,96 @@
+---
+import '@ds/styles/global.css';
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Pass the current page path for active nav state */
+  currentPath?: string;
+}
+
+const {
+  title = 'Matt Weinberg — Design Systems Designer',
+  description = 'Portfolio and design system documentation for Matt Weinberg, design systems designer at mattweinberg.co.',
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+
+const navLinks = [
+  { href: `${base}/`, label: 'Home' },
+  { href: `${base}/design-system/`, label: 'Design System' },
+  { href: 'https://github.com/weinbergmp/dotco', label: 'GitHub ↗', external: true },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+
+    <title>{title}</title>
+
+    <!-- Favicon placeholder -->
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  </head>
+
+  <body>
+    <!-- ── Header ───────────────────────────────────────────────────────── -->
+    <header class="site-header" role="banner">
+      <div class="site-header-inner">
+        <a href={`${base}/`} class="site-logo">M/W</a>
+        <nav aria-label="Site navigation">
+          <ul class="site-nav">
+            {navLinks.map(({ href, label, external }) => (
+              <li>
+                <a
+                  href={href}
+                  aria-current={!external && currentPath === href ? 'page' : undefined}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ── Main content ─────────────────────────────────────────────────── -->
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <!-- ── Footer ───────────────────────────────────────────────────────── -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer-inner">
+        <p>© {new Date().getFullYear()} Matt Weinberg</p>
+        <ul class="site-footer-links">
+          <li>
+            <a href="https://github.com/weinbergmp/dotco" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://www.figma.com/design/6DfjO97AMa9gDVUp3QOw8l/MPW-Design-System" target="_blank" rel="noopener noreferrer">
+              Figma ↗
+            </a>
+          </li>
+          <li>
+            <a href={`${base}/design-system/`}>Design System</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

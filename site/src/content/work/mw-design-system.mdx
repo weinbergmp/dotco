@@ -1,0 +1,97 @@
+---
+title: "M/W Design System"
+description: "A base UI component library that bridges Figma and production React — built from the visual language of mattweinberg.co."
+date: 2026-12-16
+tags: ["Design Systems", "React", "Figma", "Tokens"]
+figmaUrl: "https://www.figma.com/design/6DfjO97AMa9gDVUp3QOw8l/MPW-Design-System"
+githubUrl: "https://github.com/weinbergmp/dotco"
+---
+
+## Overview
+
+The M/W Design System is a component library extracted from the visual language of mattweinberg.co. It covers the full design-to-code chain: design tokens defined in CSS and TypeScript, a Figma variable library that mirrors those tokens exactly, and 12 accessible React components built on top of them.
+
+The goal wasn't to build a general-purpose component library — it was to build one coherent system where designers and engineers share the same vocabulary, and where changing a token in one place propagates everywhere.
+
+## The problem
+
+Squarespace sites like mattweinberg.co expose their visual decisions through a JSON config (`tweakJSON`) and CSS custom properties, but that knowledge lives in a black box. If I wanted to rebuild the site in React — or build anything that looked like it — I'd be guessing at values.
+
+I wanted to extract those decisions into something explicit, portable, and version-controlled.
+
+## Token architecture
+
+Every design decision is a named token before it's a value.
+
+The token layer has two levels:
+
+**Primitive tokens** are raw values — the actual color values (`hsl(223, 62%, 39%)`), spacing steps (`4px`, `8px`, `12px`…), and type sizes (`6rem`, `5rem`…). These are the source of truth. In Figma, they live in a "Primitives" variable collection with `scopes = []` so they're hidden from design pickers — designers don't use primitives directly.
+
+**Semantic tokens** are aliases to primitives. `color/bg/interactive → Primitives/color/accent`. They carry intent (`border/focus`, `text/on-accent`) rather than raw values, and they're scoped to specific Figma pickers (stroke color, text fill, etc.) so the right token surfaces in the right context.
+
+Both layers live in two places simultaneously:
+- `src/styles/global.css` — CSS custom properties (`--mw-color-accent`, `--mw-space-4`)
+- `src/tokens/tokens.ts` — TypeScript exports for JS consumers
+
+They're kept in sync manually, which is a known limitation. A future improvement would be to generate both from a single DTCG-format source.
+
+## Figma library
+
+The Figma file uses 4 variable collections:
+
+- **Primitives** (6 variables) — raw color values, all hidden from pickers
+- **Color** (12 variables) — semantic aliases to Primitives, scoped by role
+- **Spacing** (15 variables) — 12 spacing steps + 3 radius values
+- **Typography** (9 variables) — 2 font family strings + 7 size values
+
+All 42 variables have WEB code syntax set (`var(--mw-color-accent)`) so Dev Mode shows the correct CSS variable reference rather than a raw hex value.
+
+7 text styles cover the full type scale — Display through Body SM — with Instrument Serif and Almarai, using percentage-based line height and letter spacing to match the CSS.
+
+12 component sets cover the full component inventory, with 70+ total variants laid out in State (columns) × Size/Style (rows) grids. Every component is auto-layout only — no manually positioned layers.
+
+## Component architecture
+
+Each component follows the same pattern:
+
+1. **Headless primitive** from [Base UI](https://base-ui.com) handles accessibility, keyboard navigation, and ARIA attributes.
+2. **CSS Module** handles visual styling, referencing design token CSS custom properties.
+3. **TypeScript props interface** exposes only the component's intentional API surface, not raw HTML attributes.
+
+Base UI was chosen over Radix or Headless UI because it has a cleaner API for the specific components in this system (especially Select and NumberField) and first-class React 19 support.
+
+## What "tokens all the way down" actually means
+
+The Button component's CSS has zero hardcoded values:
+
+```css
+.primary {
+  background-color: var(--mw-color-black);
+  color: var(--mw-color-white);
+  border-color: var(--mw-color-black);
+  border-radius: var(--mw-radius-pill);
+}
+
+.primary:hover:not([data-disabled], :disabled) {
+  background-color: var(--mw-color-accent);
+  border-color: var(--mw-color-accent);
+}
+```
+
+Every color is a token. Every radius is a token. The transition duration and easing are tokens. This means you can change the system's accent color in one place — the CSS custom property — and every component that uses it updates immediately, no find-and-replace required.
+
+## Outcomes
+
+- **42 variables** covering color, spacing, typography, and radius — all with correct Figma scopes and WEB code syntax for Dev Mode
+- **12 accessible components** with 70+ Figma variants that match the React implementations
+- **7 text styles** in Figma mapped to matching CSS classes
+- **Full Storybook docs** with live controls and accessibility tree for each component
+- **This portfolio site** — built entirely with the design system's own tokens and components, demonstrating real-world use
+
+## What I'd do differently
+
+**Single token source.** Right now `global.css` and `tokens.ts` are written separately and kept in sync manually. The right approach is a DTCG-format JSON source file that generates both. Style Dictionary or Theo would handle this.
+
+**Dark mode.** The Figma variable collections are single-mode. Supporting dark mode would mean adding a second mode to the Color collection and creating semantic aliases for both light and dark values. The architecture supports it — it just hasn't been built yet.
+
+**Motion tokens.** The animation duration (`0.4s`) and easing (`ease`) are tokens, but there's no semantic layer. Something like `duration/fast`, `duration/base`, `easing/standard` would give more intentional control over motion throughout the system.

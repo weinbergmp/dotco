@@ -1,0 +1,359 @@
+---
+import Base from '../layouts/Base.astro';
+import { color, fontSize, space, radius, font } from '@ds/tokens/tokens';
+import { ButtonDemo } from '../components/demos/ButtonDemo';
+import { InputDemo, CheckboxDemo, SwitchDemo } from '../components/demos/FormDemo';
+import { SelectDemo } from '../components/demos/SelectDemo';
+import { AccordionDemo } from '../components/demos/AccordionDemo';
+import { TabsDemo } from '../components/demos/TabsDemo';
+
+const base = import.meta.env.BASE_URL;
+
+// Build structured data for the foundations sections
+const colorSwatches = [
+  { name: 'White',         token: 'white',          value: color.white,          cssVar: '--mw-color-white',      textDark: true },
+  { name: 'Gray Light',    token: 'grayLight',       value: color.grayLight,      cssVar: '--mw-color-gray-light', textDark: true },
+  { name: 'Gray',          token: 'gray',            value: color.gray,           cssVar: '--mw-color-gray',       textDark: true },
+  { name: 'Black',         token: 'black',           value: color.black,          cssVar: '--mw-color-black',      textDark: false },
+  { name: 'Accent',        token: 'accent',          value: color.accent,         cssVar: '--mw-color-accent',     textDark: false },
+  { name: 'Accent FG',     token: 'accentForeground',value: color.accentForeground,cssVar: '--mw-color-accent-fg', textDark: true },
+];
+
+const typeSpecimens = [
+  { name: 'Display',  size: fontSize.display, family: font.heading, usage: 'h1 · hero headings',       sample: 'Base UI Components' },
+  { name: 'H2',       size: fontSize.h2,      family: font.heading, usage: 'h2 · section headings',    sample: 'Design Systems' },
+  { name: 'H3',       size: fontSize.h3,      family: font.heading, usage: 'h3 · subsection headings', sample: 'Foundations' },
+  { name: 'H4',       size: fontSize.h4,      family: font.heading, usage: 'h4 · card titles',         sample: 'Color Tokens' },
+  { name: 'Body LG',  size: fontSize.lg,      family: font.body,    usage: 'large body / intro copy',  sample: 'The quick brown fox jumps over the lazy dog.' },
+  { name: 'Body MD',  size: fontSize.md,      family: font.body,    usage: 'standard body copy',       sample: 'The quick brown fox jumps over the lazy dog.' },
+  { name: 'Body SM',  size: fontSize.sm,      family: font.body,    usage: 'captions / meta text',     sample: 'The quick brown fox jumps over the lazy dog.' },
+];
+
+const spacingScale = Object.entries(space).filter(([k]) => k !== '0').map(([key, value]) => ({
+  token: `space.${key}`,
+  cssVar: `--mw-space-${key}`,
+  value,
+  px: parseInt(value, 10),
+}));
+
+const radiusScale = [
+  { name: 'None',  token: 'radius.none', cssVar: '--mw-radius-none', value: radius.none, px: 0 },
+  { name: 'Medium', token: 'radius.md', cssVar: '--mw-radius-md',  value: radius.md,  px: 6 },
+  { name: 'Pill',  token: 'radius.pill', cssVar: '--mw-radius-pill', value: '9999px',  px: 9999 },
+];
+
+const components = [
+  { id: 'button',      label: 'Button' },
+  { id: 'input',       label: 'Input' },
+  { id: 'checkbox',    label: 'Checkbox' },
+  { id: 'switch',      label: 'Switch' },
+  { id: 'select',      label: 'Select' },
+  { id: 'accordion',   label: 'Accordion' },
+  { id: 'tabs',        label: 'Tabs' },
+];
+---
+
+<Base
+  title="Design System — M/W"
+  description="Foundations, tokens, and interactive component demos for the M/W Design System."
+  currentPath={`${base}/design-system/`}
+>
+  <!-- Page header above the two-column split -->
+  <div class="ds-page-header">
+    <div class="ds-page-header-inner">
+      <h1 class="ds-page-title">M/W Design System</h1>
+      <p class="ds-page-subtitle">
+        Tokens, type scale, and 12 interactive components. Figma-to-code,
+        built on Base UI + CSS Modules.
+      </p>
+      <div class="ds-page-links">
+        <a href="https://github.com/weinbergmp/dotco" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+        <a href="https://www.figma.com/design/6DfjO97AMa9gDVUp3QOw8l/MPW-Design-System" target="_blank" rel="noopener noreferrer">
+          Figma ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two-column layout: sidebar + content -->
+  <div class="ds-page">
+    <!-- ── Sidebar nav ───────────────────────────────────────────────── -->
+    <aside class="ds-sidebar" aria-label="Design system sections">
+      <div class="ds-sidebar-group">
+        <p class="ds-sidebar-group-label">Foundations</p>
+        <ul class="ds-sidebar-nav">
+          <li><a href="#colors">Colors</a></li>
+          <li><a href="#typography">Typography</a></li>
+          <li><a href="#spacing">Spacing</a></li>
+          <li><a href="#radius">Border Radius</a></li>
+        </ul>
+      </div>
+      <div class="ds-sidebar-group">
+        <p class="ds-sidebar-group-label">Components</p>
+        <ul class="ds-sidebar-nav">
+          {components.map(({ id, label }) => (
+            <li><a href={`#${id}`}>{label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ── Main content ──────────────────────────────────────────────── -->
+    <div class="ds-content">
+
+      <!-- ═══════════════════════════════════════════════════════════════
+           FOUNDATIONS
+           ═══════════════════════════════════════════════════════════════ -->
+
+      <!-- Colors -->
+      <section id="colors" class="ds-section" aria-labelledby="colors-heading">
+        <h2 id="colors-heading" class="ds-section-title">Colors</h2>
+        <p class="ds-section-desc">
+          6 primitive color tokens, exposed as CSS custom properties and matching
+          TypeScript exports. All component fills and strokes reference these variables.
+        </p>
+        <div class="color-grid">
+          {colorSwatches.map(({ name, value, cssVar, textDark }) => (
+            <div class="color-swatch">
+              <div
+                class="color-swatch-block"
+                style={`background: ${value}; border-bottom: 1px solid rgba(0,0,0,0.06);`}
+                aria-hidden="true"
+              />
+              <div class="color-swatch-info">
+                <span class="color-swatch-name">{name}</span>
+                <span class="color-swatch-value">{cssVar}</span>
+                <span class="color-swatch-value" style="margin-top: 1px;">{value}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <hr class="ds-section-divider" />
+      </section>
+
+      <!-- Typography -->
+      <section id="typography" class="ds-section" aria-labelledby="type-heading">
+        <h2 id="type-heading" class="ds-section-title">Typography</h2>
+        <p class="ds-section-desc">
+          Two typefaces — Instrument Serif (headings) and Almarai (body / UI) — with
+          a 7-step size scale. All sizes use rem so they scale with the root font size.
+        </p>
+        {typeSpecimens.map(({ name, size, family, usage, sample }) => (
+          <div class="type-specimen">
+            <div class="type-specimen-meta">
+              <span>{name}</span>
+              <span>{size}</span>
+              <span>{usage}</span>
+            </div>
+            <p style={`font-family: ${family}; font-size: ${size}; line-height: 1.2em; letter-spacing: ${family.includes('Instrument') ? '-0.02em' : '0'}; margin: 0;`}>
+              {sample}
+            </p>
+          </div>
+        ))}
+        <hr class="ds-section-divider" />
+      </section>
+
+      <!-- Spacing -->
+      <section id="spacing" class="ds-section" aria-labelledby="spacing-heading">
+        <h2 id="spacing-heading" class="ds-section-title">Spacing</h2>
+        <p class="ds-section-desc">
+          Base-4 pixel scale — 12 steps from 4px to 96px. Each step is a CSS custom
+          property and a TypeScript export in <code>space</code>.
+        </p>
+        {spacingScale.map(({ token, cssVar, value, px }) => (
+          <div class="spacing-row">
+            <div
+              class="spacing-bar"
+              style={`width: ${Math.min(px, 320)}px;`}
+              aria-hidden="true"
+            />
+            <span class="spacing-label">
+              <strong>{token}</strong> · {value} · {cssVar}
+            </span>
+          </div>
+        ))}
+        <hr class="ds-section-divider" />
+      </section>
+
+      <!-- Border Radius -->
+      <section id="radius" class="ds-section" aria-labelledby="radius-heading">
+        <h2 id="radius-heading" class="ds-section-title">Border Radius</h2>
+        <p class="ds-section-desc">
+          Three radius values: sharp corners (none), subtle rounding (md), and fully
+          rounded pills. Used for inputs, buttons, and cards respectively.
+        </p>
+        <div class="demo-row">
+          {radiusScale.map(({ name, token, cssVar, px }) => (
+            <div style="text-align: center;">
+              <div
+                style={`
+                  width: 80px; height: 80px;
+                  background: var(--mw-color-accent);
+                  border-radius: ${px >= 9999 ? '9999px' : `${px}px`};
+                  margin: 0 auto var(--mw-space-3);
+                `}
+                aria-hidden="true"
+              />
+              <span style="font-family: var(--mw-font-body); font-size: 12px; font-weight: 700; display: block;">{name}</span>
+              <span style="font-family: var(--mw-font-body); font-size: 11px; color: var(--mw-color-gray); display: block;">{cssVar}</span>
+            </div>
+          ))}
+        </div>
+        <hr class="ds-section-divider" />
+      </section>
+
+
+      <!-- ═══════════════════════════════════════════════════════════════
+           COMPONENTS
+           ═══════════════════════════════════════════════════════════════ -->
+
+      <!-- Button -->
+      <section id="button" class="ds-section" aria-labelledby="button-heading">
+        <h2 id="button-heading" class="ds-section-title">Button</h2>
+        <p class="ds-section-desc">
+          Three variants (Primary, Secondary, Tertiary) × three sizes (sm, md, lg).
+          Built on Base UI's accessible button primitive with pill-radius styling.
+          Hover over each to see transitions.
+        </p>
+        <div class="component-demo">
+          <ButtonDemo client:load />
+        </div>
+        <hr class="ds-section-divider" />
+      </section>
+
+      <!-- Input -->
+      <section id="input" class="ds-section" aria-labelledby="input-heading">
+        <h2 id="input-heading" class="ds-section-title">Input</h2>
+        <p class="ds-section-desc">
+          Text input field with optional label, description, and error message.
+          Uses Base UI's Field primitive for accessible label + description association.
+        </p>
+        <div class="component-demo">
+          <InputDemo client:load />
+        </div>
+        <hr class="ds-section-divider" />
+      </section>
+
+      <!-- Checkbox -->
+      <section id="checkbox" class="ds-section" aria-labelledby="checkbox-heading">
+        <h2 id="checkbox-heading" class="ds-section-title">Checkbox</h2>
+        <p class="ds-section-desc">
+          Binary selection control. Supports unchecked, checked, and indeterminate states.
+          Click the last one to toggle interactively.
+        </p>
+        <div class="component-demo">
+          <CheckboxDemo client:load />
+        </div>
+        <hr class="ds-section-divider" />
+      </section>
+
+      <!-- Switch -->
+      <section id="switch" class="ds-section" aria-labelledby="switch-heading">
+        <h2 id="switch-heading" class="ds-section-title">Switch</h2>
+        <p class="ds-section-desc">
+          Toggle control for boolean settings. The interactive example at the bottom
+          reflects its own label state.
+        </p>
+        <div class="component-demo">
+          <SwitchDemo client:load />
+        </div>
+        <hr class="ds-section-divider" />
+      </section>
+
+      <!-- Select -->
+      <section id="select" class="ds-section" aria-labelledby="select-heading">
+        <h2 id="select-heading" class="ds-section-title">Select</h2>
+        <p class="ds-section-desc">
+          Dropdown select field supporting flat option lists and grouped option sets.
+          Built on Base UI's Select with a custom-styled portal popup.
+        </p>
+        <div class="component-demo">
+          <SelectDemo client:load />
+        </div>
+        <hr class="ds-section-divider" />
+      </section>
+
+      <!-- Accordion -->
+      <section id="accordion" class="ds-section" aria-labelledby="accordion-heading">
+        <h2 id="accordion-heading" class="ds-section-title">Accordion</h2>
+        <p class="ds-section-desc">
+          Stack of independent collapsible panels. Each panel animates open and closed.
+          Multiple panels can be open simultaneously.
+        </p>
+        <div class="component-demo" style="background: white;">
+          <AccordionDemo client:load />
+        </div>
+        <hr class="ds-section-divider" />
+      </section>
+
+      <!-- Tabs -->
+      <section id="tabs" class="ds-section" aria-labelledby="tabs-heading">
+        <h2 id="tabs-heading" class="ds-section-title">Tabs</h2>
+        <p class="ds-section-desc">
+          Horizontal tab navigation for switching between related views. Active tab
+          indicated by an accent underline. ARIA roles and keyboard navigation included.
+        </p>
+        <div class="component-demo" style="background: white; padding: 0;">
+          <TabsDemo client:load />
+        </div>
+      </section>
+
+    </div><!-- /ds-content -->
+  </div><!-- /ds-page -->
+</Base>
+
+<style>
+  .ds-page-header {
+    padding-inline: var(--mw-page-padding);
+    padding-block: var(--mw-space-12);
+    border-bottom: 1px solid var(--mw-border-color);
+  }
+
+  .ds-page-header-inner {
+    max-width: var(--mw-max-width);
+    margin-inline: auto;
+  }
+
+  .ds-page-title {
+    font-family: var(--mw-font-heading);
+    font-size: var(--mw-font-size-h2);
+    letter-spacing: var(--mw-letter-spacing-heading);
+    margin-bottom: var(--mw-space-3);
+  }
+
+  .ds-page-subtitle {
+    font-family: var(--mw-font-body);
+    font-size: var(--mw-font-size-lg);
+    line-height: var(--mw-line-height-body);
+    opacity: 0.6;
+    max-width: 56ch;
+    margin-bottom: var(--mw-space-6);
+  }
+
+  .ds-page-links {
+    display: flex;
+    gap: var(--mw-space-6);
+  }
+
+  .ds-page-links a {
+    font-family: var(--mw-font-body);
+    font-size: var(--mw-font-size-sm);
+    color: var(--mw-color-accent);
+    text-decoration: none;
+    font-weight: var(--mw-font-weight-bold);
+  }
+
+  .ds-page-links a:hover {
+    opacity: 0.75;
+  }
+
+  code {
+    font-family: 'ui-monospace', monospace;
+    font-size: 0.875em;
+    background: var(--mw-color-gray-light);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+  }
+</style>

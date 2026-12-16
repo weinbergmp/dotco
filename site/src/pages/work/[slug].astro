@@ -1,0 +1,143 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, date, tags, figmaUrl, githubUrl, storybookUrl } = entry.data;
+
+const base = import.meta.env.BASE_URL;
+
+const dateFormatted = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+});
+---
+
+<Base title={`${title} — M/W`} description={description}>
+  <article>
+    <!-- Case study header -->
+    <header class="case-header">
+      <div class="case-header-inner">
+        <a href={`${base}/`} class="case-back">← Back</a>
+        {tags && (
+          <ul class="work-card-tags" aria-label="Tags">
+            {tags.map((tag: string) => <li class="work-card-tag">{tag}</li>)}
+          </ul>
+        )}
+        <h1 class="case-title">{title}</h1>
+        <p class="case-subtitle">{description}</p>
+        <p class="case-date">{dateFormatted}</p>
+
+        <!-- External links -->
+        {(figmaUrl || githubUrl || storybookUrl) && (
+          <div class="case-links">
+            {githubUrl && (
+              <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            )}
+            {figmaUrl && (
+              <a href={figmaUrl} target="_blank" rel="noopener noreferrer">Figma ↗</a>
+            )}
+            {storybookUrl && (
+              <a href={storybookUrl} target="_blank" rel="noopener noreferrer">Storybook ↗</a>
+            )}
+          </div>
+        )}
+      </div>
+    </header>
+
+    <hr class="section-divider" />
+
+    <!-- MDX prose body -->
+    <div class="case-body">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .case-header {
+    padding-inline: var(--mw-page-padding);
+    padding-block: var(--mw-space-16);
+  }
+
+  .case-header-inner {
+    max-width: var(--mw-max-width);
+    margin-inline: auto;
+    max-width: 80ch;
+  }
+
+  .case-back {
+    display: inline-block;
+    font-family: var(--mw-font-body);
+    font-size: var(--mw-font-size-sm);
+    color: var(--mw-color-gray);
+    text-decoration: none;
+    margin-bottom: var(--mw-space-6);
+    transition: color var(--mw-duration) var(--mw-easing);
+  }
+
+  .case-back:hover {
+    color: var(--mw-color-black);
+    opacity: 1;
+  }
+
+  .case-title {
+    font-family: var(--mw-font-heading);
+    font-size: clamp(var(--mw-font-size-h3), 5vw, var(--mw-font-size-h2));
+    letter-spacing: var(--mw-letter-spacing-heading);
+    margin-bottom: var(--mw-space-4);
+  }
+
+  .case-subtitle {
+    font-family: var(--mw-font-body);
+    font-size: var(--mw-font-size-lg);
+    line-height: var(--mw-line-height-body);
+    opacity: 0.65;
+    margin-bottom: var(--mw-space-4);
+  }
+
+  .case-date {
+    font-family: var(--mw-font-body);
+    font-size: var(--mw-font-size-sm);
+    color: var(--mw-color-gray);
+    margin-bottom: var(--mw-space-6);
+  }
+
+  .case-links {
+    display: flex;
+    gap: var(--mw-space-6);
+  }
+
+  .case-links a {
+    font-family: var(--mw-font-body);
+    font-size: var(--mw-font-size-sm);
+    color: var(--mw-color-accent);
+    font-weight: var(--mw-font-weight-bold);
+    text-decoration: none;
+  }
+
+  .case-links a:hover {
+    opacity: 0.75;
+  }
+
+  .case-body {
+    padding-inline: var(--mw-page-padding);
+    padding-block: var(--mw-space-10);
+  }
+
+  .case-body .prose {
+    max-width: 70ch;
+    margin-inline: auto;
+  }
+</style>
