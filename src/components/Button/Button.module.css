@@ -10,7 +10,10 @@
   font-weight: var(--mw-font-weight-regular);
   line-height: var(--mw-line-height-button);
   letter-spacing: var(--mw-letter-spacing-body);
-  padding: 0.75em 1.8em;
+  /* border is subtracted so the box is exactly 1em / 1.3em larger than the text */
+  padding:
+    calc(var(--mw-button-padding-block) - var(--mw-border-width))
+    calc(var(--mw-button-padding-inline) - var(--mw-border-width));
   border: var(--mw-border-width) solid transparent;
   cursor: pointer;
   text-decoration: none;

@@ -1,11 +1,13 @@
-/* M/W Design System — Accordion (via Collapsible) */
+/* M/W Design System — Accordion (via Collapsible)
+   Matches the live accordion on mattweinberg.co: regular-weight dark trigger,
+   20%-black hairlines, 14px / 1px chevron, small-text panels. */
 
 .root {
-  border-top: var(--mw-border-width) solid var(--mw-color-gray-light);
+  border-top: var(--mw-border-width) solid var(--mw-accordion-divider-color);
 }
 
 .item {
-  border-bottom: var(--mw-border-width) solid var(--mw-color-gray-light);
+  border-bottom: var(--mw-border-width) solid var(--mw-accordion-divider-color);
 }
 
 .trigger {
@@ -14,18 +16,17 @@
   justify-content: space-between;
   width: 100%;
   gap: var(--mw-space-4);
-  padding: var(--mw-space-5) 0;
+  padding: var(--mw-accordion-padding-block) 0;
   font-family: var(--mw-font-body);
   font-size: var(--mw-font-size-md);
-  font-weight: var(--mw-font-weight-bold);
+  font-weight: var(--mw-font-weight-regular);
   line-height: var(--mw-line-height-body);
-  color: var(--mw-color-black);
+  color: var(--mw-text);
   background: none;
   border: none;
   cursor: pointer;
   text-align: left;
   outline: none;
-  transition: color var(--mw-duration) var(--mw-easing);
 }
 
 .trigger:focus-visible {
@@ -34,14 +35,23 @@
   border-radius: 2px;
 }
 
-.trigger[data-panel-open] {
-  color: var(--mw-color-accent);
-}
-
 .triggerIcon {
   flex-shrink: 0;
-  color: var(--mw-color-gray);
+  display: block;
+  width: var(--mw-accordion-icon-size);
+  height: var(--mw-accordion-icon-size);
+  color: currentColor;
   transition: transform var(--mw-duration) var(--mw-easing);
+}
+
+.triggerIcon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.triggerIcon path {
+  stroke-width: var(--mw-accordion-icon-stroke);
 }
 
 .trigger[data-panel-open] .triggerIcon {
@@ -61,8 +71,8 @@
 
 .panelContent {
   font-family: var(--mw-font-body);
-  font-size: var(--mw-font-size-md);
+  font-size: var(--mw-font-size-sm);
   line-height: var(--mw-line-height-body);
-  color: var(--mw-color-black);
-  padding-bottom: var(--mw-space-5);
+  color: var(--mw-text);
+  padding-bottom: var(--mw-accordion-panel-padding-bottom);
 }

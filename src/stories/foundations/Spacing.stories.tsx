@@ -65,8 +65,11 @@ function SpacingScale() {
           {[
             ['layout.maxWidth', '--mw-max-width', layout.maxWidth],
             ['layout.pagePadding', '--mw-page-padding', layout.pagePadding],
-            ['layout.headerPaddingDesktop', '--mw-page-padding (desktop header)', layout.headerPaddingDesktop],
-            ['layout.headerPaddingMobile', '—', layout.headerPaddingMobile],
+            ['layout.headerPaddingDesktop', '--mw-header-padding', layout.headerPaddingDesktop],
+            ['layout.headerPaddingMobile', '--mw-header-padding-mobile', layout.headerPaddingMobile],
+            ['layout.measureReading', '--mw-measure-reading (.mw-measure-reading)', layout.measureReading],
+            ['layout.measureWide', '--mw-measure-wide (.mw-measure-wide)', layout.measureWide],
+            ['layout.insetPage', '--mw-inset-page', layout.insetPage],
           ].map(([token, cssVar, val]) => (
             <tr key={token} style={{ borderBottom: '1px solid hsl(0,0%,93%)' }}>
               <td style={{ padding: '0.5rem 0.75rem', fontFamily: 'monospace', fontSize: '0.8rem', color: 'hsl(223,62%,39%)' }}>{token}</td>

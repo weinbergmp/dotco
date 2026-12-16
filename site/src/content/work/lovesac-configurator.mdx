@@ -1,38 +1,37 @@
 ---
 title: "Configurator Refresh"
-description: "a feature redesign project for Lovesac"
+description: "a feature redesign project for Lovesac."
 date: 2019-06-01
 tags: ["Product Design", "E-commerce", "UX", "Lovesac"]
+cover: "/images/lovesac-configurator/lovesac-preview-65413b.png"
+hero: "/images/lovesac-configurator/lovesac-preview-b6d36f.png"
 ---
+**\* This case study represents work I completed before leaving the company around a year before launch, and does not represent the final product.**
 
-> *This case study represents work I completed before leaving the company around a year before launch, and does not represent the final product.*
-
-## Initial insights
+<p class="mw-eyebrow">Initial Insights</p>
 
 ### Opportunities to educate away sticker shock
 
-My team had found through heuristic evaluation (both my own and external) and third-party usability testing that while the product detail pages (PDPs) for our Sactionals couches offered a great deal of configuration flexibility, they surfaced that complexity in a way that was overwhelming rather than empowering. Users were dropping off at the configuration step — particularly when price changes weren't immediately visible during configuration.
+My team had found through heuristic evaluation (both my own and external) and third-party usability testing that while the product detail pages (PDPs) for our Sactionals couches offered a great deal of customizability, we had a fair bit of opportunity to give users more information about why certain choices were being offered to them. Most importantly, users were curious about the firmness of different fills, durability and characteristics of our cover fabrics, financing, and how changes in material affect price.
 
-Thus, a reimagining was in order. Our biggest challenge here was rebuilding in such a way that would minimize time and effort on the part of our offsite development team, as their backlog was already substantial. This meant working with the existing component architecture where possible and designing deltas rather than a full redesign.
+Thus, a reimagining was in order. Our biggest challenge here was rebuilding in such a way that would minimize time and effort on the part of our offsite development team, as their backlog was already overloaded with other projects of ours.
 
----
-
-## Price visibility
+<p class="mw-eyebrow">Price visibility</p>
 
 ### New controls always kept within reach
 
-Lovesac's initial experience pushed price, lead time, and financing info far below the fold once a configuration drawer is opened up, which makes changes in price based on configuration a bit of a shock when users scroll back up to check. The first intervention was straightforward: surface price, lead time, and key configuration details in a persistent sticky element that updates in real time as selections are made.
+Lovesac’s initial experience pushed price, lead time, and financing info far below the fold once a configuration drawer is opened up, which makes changes in price based on configuration a bit of a shock when shoppers are finally ready to check out. I rectified this on our mobile site by proposing a sticky info module on the top of the screen which includes a product thumbnail that updates with one’s fabric selection and all relevant pricing information, and an Add To Cart button near the bottom of the screen, always within reach. On desktop, both the Add To Cart button and info module are contained in an ever-present sticky footer.
 
-This eliminated the scroll-and-check behavior we'd observed in usability testing, where users would make a selection, scroll up to check the price, then scroll back down to continue configuring — a pattern that repeatedly broke the flow of the experience.
+![](/images/lovesac-configurator/desktop-config-94515c.png)
 
----
-
-## Product info
+<p class="mw-eyebrow">Product info</p>
 
 ### Bringing key details front and center
 
-As for the concerns about materials (and linking back to comments about highlighting product measurements), we decided to add subtle text changes in the PDP wherever appropriate, and create tooltips for configuration options that explain what each material, finish, or accessory actually means in practice. Lovesac's product range is wide and the vocabulary is brand-specific — "Sactionals," "Squattoman," "StealthTech" — so contextual education at the moment of decision was essential.
+As for the concerns about materials (and, linking back to comments about highlighting product measurements), we decided to add subtle text changes in the PDP wherever appropriate, and create tooltips for each Cover fabric to give some information about a material’s feel and qualities. One reason for this was because, while a little bit of added or reorganized information goes a long way in this case, our materials are a very nuanced aspect of our brand’s many-layered USP, and we didn’t want to short users any critical details. But also, zeroing in on text-based changes lifted a large potential development and design burden and allowed us to push changes in short order.
 
-The final finishing touch on our PDP was to add captions to some of our product images and reconsider what actual product images we'd display in order to show and tell finer details that wouldn't be obvious at a thumbnail size.
+The final finishing touch on our PDP was to add captions to some of our product images and reconsider what actual product images we’d display in order to show **and** tell finer details that wouldn’t be obvious in our existing photos, as our image lineup and its purpose are currently somewhat unclear.
 
-I ultimately left Lovesac before this was able to be developed, and the configurator refresh project was engulfed by a larger-scale full site redesign. However, all of the core tenets of my solution have been reflected in the current site.
+![](/images/lovesac-configurator/mobile-config-9b4da1.png)
+
+I ultimately left Lovesac before this was able to be developed, and the configurator refresh project was engulfed by a larger-scale full site redesign. However, all of the core tenets of my solution here — persistent price and CTA, intuitive navigability, and upfront product detail — seem to have carried over into their new configurator.

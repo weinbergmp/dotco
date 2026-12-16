@@ -54,7 +54,7 @@
   font-family: var(--mw-font-heading);
   font-size: var(--mw-font-size-h4);
   font-weight: var(--mw-font-weight-regular);
-  line-height: var(--mw-line-height-heading);
+  line-height: var(--mw-line-height-h4);
   letter-spacing: var(--mw-letter-spacing-heading);
   color: var(--mw-color-black);
 }

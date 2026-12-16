@@ -158,6 +158,12 @@ function ColorPalette() {
             ['color.gray', '--mw-color-gray', 'Borders, dividers, placeholder text, disabled'],
             ['color.accent', '--mw-color-accent', 'Links, focus rings, heading link color'],
             ['color.black', '--mw-color-black', 'Primary text, heading text, primary button bg'],
+            ['surface.page', '--mw-surface-page', 'Default page background (white)'],
+            ['surface.muted', '--mw-surface-muted', 'Muted page background — the home page (gray-light)'],
+            ['surface.inverse', '--mw-surface-inverse', 'Dark bands + footer (black); use .mw-surface-inverse'],
+            ['text.onInverse', '--mw-text-on-inverse', 'Text on inverse surfaces (white)'],
+            ['text.mutedOnInverse', '--mw-text-muted-on-inverse', 'Secondary text on inverse surfaces (gray)'],
+            ['divider.color', '--mw-divider-color', 'Hairlines: near-black at 20% opacity'],
           ].map(([token, cssVar, usage]) => (
             <tr key={token} style={{ borderBottom: '1px solid hsl(0,0%,93%)' }}>
               {[token, cssVar, usage].map((cell, i) => (
