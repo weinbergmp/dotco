@@ -5,11 +5,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 /**
  * The three expandable sections from the live homepage, rendered with the
  * design system's Accordion (content is a ReactNode, so rich children work).
- *
- * NOTE: the live site's accordion differs slightly from the DS Accordion's
- * defaults (regular-weight dark trigger and gray hairlines vs. bold trigger
- * that turns accent-blue when open). Those differences are applied in
- * site.css under `.home-accordion` rather than by forking the component.
  */
 
 const projects = (
@@ -99,7 +94,6 @@ const speaking = (
 export function HomeAccordions() {
   return (
     <Accordion
-      className="home-accordion"
       items={[
         { id: 'projects', title: 'Select Projects', content: projects, defaultOpen: true },
         { id: 'experience', title: 'Work Experience', content: experience },

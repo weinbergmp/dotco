@@ -40,7 +40,7 @@ const navLinks = [
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   </head>
 
-  <body class={`theme-${theme}`}>
+  <body class={theme === 'gray' ? 'mw-surface-muted' : undefined}>
     <a class="skip-link" href="#main-content">Skip to Content</a>
 
     <header class="site-header" role="banner">
@@ -60,12 +60,12 @@ const navLinks = [
       <slot />
     </main>
 
-    <footer class="site-footer" role="contentinfo">
+    <footer class="site-footer mw-surface-inverse" role="contentinfo">
       <div class="site-footer-inner">
         <div class="site-footer-text">
           <p>© {new Date().getFullYear()} Matt Weinberg</p>
-          <a href="mailto:matt@mattweinberg.co">matt@mattweinberg.co</a>
-          <a class="site-footer-ds" href={`${base}/design-system/`}>About this design system</a>
+          <a class="mw-link" href="mailto:matt@mattweinberg.co">matt@mattweinberg.co</a>
+          <a class="site-footer-ds mw-link" href={`${base}/design-system/`}>About this design system</a>
         </div>
         <ul class="site-social" aria-label="Social links">
           <li>

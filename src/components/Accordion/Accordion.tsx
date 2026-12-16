@@ -52,11 +52,11 @@ function AccordionItem({ item }: { item: AccordionItem }) {
 
 function ChevronDownIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
+    <svg viewBox="0 0 14 14" fill="none" aria-hidden>
       <path
         d="M3 5l4 4 4-4"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

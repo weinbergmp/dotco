@@ -19,6 +19,16 @@
   --mw-color-accent:       hsl(223, 62%, 39%);
   --mw-color-accent-fg:    hsl(0, 0%, 100%);
 
+  /* --- Semantic color roles (alias the palette above) ---------------------
+     Components and pages should reach for these, not the raw palette. */
+  --mw-surface-page:   var(--mw-color-white);
+  --mw-surface-muted:  var(--mw-color-gray-light);   /* e.g. the home page */
+  --mw-surface-inverse: var(--mw-color-black);       /* dark bands, footer */
+  --mw-text:                   var(--mw-color-black);
+  --mw-text-on-inverse:        var(--mw-color-white);
+  --mw-text-muted-on-inverse:  var(--mw-color-gray);
+  --mw-divider-color:  hsl(0 2% 13% / 0.2);          /* hairlines: black @ 20% */
+
   /* --- Typography --- */
   --mw-font-heading: "Instrument Serif", Georgia, serif;
   --mw-font-body:    "Almarai", Arial, sans-serif;
@@ -26,18 +36,31 @@
   --mw-font-weight-regular: 400;
   --mw-font-weight-bold:    700;
 
+  /* Fluid sizes — measured on mattweinberg.co at 390 / 1024 / 1440 / 1920px.
+     Squarespace computes these as `calc(1rem + N·vw)` clamped to a min/max;
+     the same formula is reproduced here. Values at each width:
+       h2       59.2 / 65.2 / 85.1 / 102.4 px
+       h3       39.8 / 43.0 / 54.0 /  63.5 px
+       h4       31.1 / 33.2 / 40.2 /  46.2 px
+       eyebrow  20.3 / 20.9 / 22.9 /  24.6 px
+       sm       14.9 / 14.4 / 14.3 /  13.7 px  (fitted, max error 0.1px) */
   --mw-font-size-display: 6rem;
-  --mw-font-size-h2:      5rem;
-  --mw-font-size-h3:      3.2rem;
-  --mw-font-size-h4:      2.4rem;
+  --mw-font-size-h2:      clamp(3.7rem,   1rem + 4.8vw,  6.4rem);
+  --mw-font-size-h3:      clamp(2.485rem, 1rem + 2.64vw, 3.97rem);
+  --mw-font-size-h4:      clamp(1.945rem, 1rem + 1.68vw, 2.89rem);
+  --mw-font-size-eyebrow: clamp(1.27rem,  1rem + 0.48vw, 1.54rem);
   --mw-font-size-lg:      1.4rem;
   --mw-font-size-md:      1rem;
-  --mw-font-size-sm:      0.9rem;
+  --mw-font-size-sm:      clamp(0.856rem, 0.956rem - 0.078vw, 0.9325rem);
+  --mw-font-size-logo:    1.54rem;
 
-  --mw-line-height-heading: 1.2em;
+  --mw-line-height-heading: 1.2em;     /* display (h1) */
+  --mw-line-height-h2:      1.008em;
+  --mw-line-height-h3:      1.0944em;
+  --mw-line-height-h4:      1.1328em;
   --mw-line-height-body:    1.4em;
   --mw-line-height-meta:    1.5em;
-  --mw-line-height-button:  1.2em;
+  --mw-line-height-button:  normal;    /* matches the live site (Almarai metrics) */
 
   --mw-letter-spacing-heading: -0.02em;
   --mw-letter-spacing-body:    0em;
@@ -55,10 +78,17 @@
   --mw-space-16: 64px;
   --mw-space-20: 80px;
   --mw-space-24: 96px;
+  --mw-space-32: 128px;
 
   /* --- Layout --- */
-  --mw-max-width:    1800px;
-  --mw-page-padding: 3vw;
+  --mw-max-width:              1800px;
+  --mw-page-padding:           3vw;
+  --mw-header-padding:         3vw;
+  --mw-header-padding-mobile:  6vw;
+  /* Content measures, as a share of the viewport (measured at 1024–1920px) */
+  --mw-measure-reading: 46.5vw;   /* body column of a case study  (669px @ 1440) */
+  --mw-measure-wide:    69.7vw;   /* title / gallery-card column (1004px @ 1440) */
+  --mw-inset-page:      11vw;     /* side inset of the two-column home page */
 
   /* --- Border radius --- */
   --mw-radius-pill: 9999px;
@@ -73,6 +103,24 @@
   /* --- Animation --- */
   --mw-duration: 0.4s;
   --mw-easing:   ease;
+
+  /* --- Links --- */
+  --mw-link-underline-offset: 2px;
+  --mw-link-hover-opacity:    0.6;
+
+  /* --- Component tokens ---------------------------------------------------
+     Button (md) — live site: padding 1em 1.3em, 50px tall, no border. The
+     1px border of the DS button is subtracted from the padding so primary
+     and secondary stay the same size and match the live button. */
+  --mw-button-padding-block:  1em;
+  --mw-button-padding-inline: 1.3em;
+
+  /* Accordion — measured on the live home page */
+  --mw-accordion-padding-block:        15px;
+  --mw-accordion-panel-padding-bottom: 30px;
+  --mw-accordion-icon-size:            14px;
+  --mw-accordion-icon-stroke:          1px;
+  --mw-accordion-divider-color:        var(--mw-divider-color);
 
   /* --- Z-index --- */
   --mw-z-dropdown: 100;
@@ -104,8 +152,8 @@ body {
   font-weight: var(--mw-font-weight-regular);
   line-height: var(--mw-line-height-body);
   letter-spacing: var(--mw-letter-spacing-body);
-  color: var(--mw-color-black);
-  background-color: var(--mw-color-white);
+  color: var(--mw-text);
+  background-color: var(--mw-surface-page);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -120,9 +168,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 { font-size: var(--mw-font-size-display); }
-h2 { font-size: var(--mw-font-size-h2); }
-h3 { font-size: var(--mw-font-size-h3); }
-h4 { font-size: var(--mw-font-size-h4); }
+h2 { font-size: var(--mw-font-size-h2); line-height: var(--mw-line-height-h2); }
+h3 { font-size: var(--mw-font-size-h3); line-height: var(--mw-line-height-h3); }
+h4 { font-size: var(--mw-font-size-h4); line-height: var(--mw-line-height-h4); }
+
+/* --- Small text & eyebrow --- */
+.mw-small   { font-size: var(--mw-font-size-sm); line-height: var(--mw-line-height-body); }
+.mw-eyebrow {
+  font-family: var(--mw-font-body);
+  font-style: italic;
+  font-size: var(--mw-font-size-eyebrow);
+  line-height: var(--mw-line-height-body);
+  letter-spacing: var(--mw-letter-spacing-body);
+}
 
 /* --- Links --- */
 a {
@@ -133,6 +191,34 @@ a {
 
 a:hover {
   opacity: 0.8;
+}
+
+/* Opt-in in-text link: inherits the text color and underlines (the live
+   site's body links). The bare `a` above stays the accent-colored link. */
+.mw-link,
+.mw-prose a {               /* `.mw-prose`: apply to rich-text containers */
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--mw-link-underline-offset);
+}
+.mw-link:hover,
+.mw-prose a:hover { opacity: var(--mw-link-hover-opacity); }
+
+/* --- Surfaces --- */
+.mw-surface-muted { background-color: var(--mw-surface-muted); }
+
+.mw-surface-inverse {
+  background-color: var(--mw-surface-inverse);
+  color: var(--mw-text-on-inverse);
+}
+.mw-surface-inverse :is(h1, h2, h3, h4, h5, h6) { color: var(--mw-text-on-inverse); }
+
+/* --- Content measures (full width on mobile). Center with margin-inline: auto. --- */
+.mw-measure-reading { max-width: var(--mw-measure-reading); }
+.mw-measure-wide    { max-width: var(--mw-measure-wide); }
+@media (max-width: 767px) {
+  .mw-measure-reading,
+  .mw-measure-wide { max-width: none; }
 }
 
 /* --- Focus visible --- */

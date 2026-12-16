@@ -29,7 +29,7 @@ const cards = await Promise.all(
   <ul class="gallery-list">
     {cards.map((c) => (
       <li>
-        <a class="gallery-card" href={`${base}/work/${c.slug}/`}>
+        <a class="gallery-card mw-measure-wide" href={`${base}/work/${c.slug}/`}>
           {c.cover && <img class="gallery-card-img" src={`${base}${c.cover}`} alt="" loading="lazy" />}
           <h4 class="gallery-card-title">{c.title}</h4>
           <p class="gallery-card-sub">{c.sub}</p>

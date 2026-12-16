@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { HomeAccordions } from '../components/HomeAccordions';
+import { ContactButton } from '../components/ContactButton';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -14,7 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="home">
     <div class="home-main">
       <h2 class="home-title">Hi, I’m Matt.</h2>
-      <div class="home-intro">
+      <div class="home-intro mw-prose">
         <p>
           I’m a New York-based Product Designer + Design Technologist spearheading and building AI
           tools for <a href="https://rakuten.com/" target="_blank" rel="noopener noreferrer">Rakuten</a>’s
@@ -32,7 +33,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p>Feel free to reach out about talks, conferences, or just to say hi!</p>
       </div>
       <div class="home-cta">
-        <a class="btn-pill" href="mailto:matt@mattweinberg.co">Let’s Chat.</a>
+        <ContactButton href="mailto:matt@mattweinberg.co">Let’s Chat.</ContactButton>
       </div>
     </div>
 
