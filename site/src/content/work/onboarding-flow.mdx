@@ -1,72 +1,75 @@
 ---
 title: "Wunder Onboarding"
-description: "an end-to-end product design project for Understood"
+description: "an end-to-end product design project for Understood."
 date: 2021-03-01
 tags: ["Product Design", "UX", "Mobile", "Understood"]
+cover: "/images/onboarding-flow/wunder-social-graph-35e1d7.png"
+hero: "/images/onboarding-flow/wunder-social-graph-0ccfa1.png"
 ---
-
-## The product
+<p class="eyebrow">The product</p>
 
 ### Balancing trust and efficiency
 
-[Wunder](https://www.understood.org/wunder) is a mobile-native community platform for parents and caregivers of children with learning and thinking differences. Its primary purposes are to facilitate candid and honest discussion, access to Understood's content library, and connections to professionals and specialists.
+[Wunder](https://www.understood.org/wunder) is a mobile-native community platform for parents and caregivers of children with learning and thinking differences. Its primary purposes are to facilitate candid and honest discussion, access to experts in the field, and to offer personalized resources. **My most impactful contribution to the app was putting together the onboarding flow** and determining its outputs when the user reaches the home screen here.
 
-The app aims to establish early on that its users should be able to speak freely without having to sugarcoat potentially difficult situations. Part of creating this safe space means thoroughly understanding who users are and what specifically is challenging them before surface-level group recommendations can be made.
+The app aims to establish early on that its users should be able to speak freely without having to sugarcoat potentially difficult situations. Part of creating this safe space means thoroughly understanding what brought the user to the app, then using that understanding to guide their journey in an obvious way. However, asking too many personal questions upfront without an understanding of where that info goes runs the risk of diminishing user trust.
 
-Thus, my goal here was to determine what treating user information with integrity would look like, and how to make the resultant outputs as useful as possible. From this point, the principal designer I reported to helped me shape a research plan and design approach.
+Thus, my goal here was to determine what treating user information with integrity would look like, and how to make the resultant outputs as useful as possible. From this point, the [principal designer](https://hillakatki.info) on the project crafted how those outputs would be handled over time on the app’s main screens.
 
----
-
-## Onboarding concepts + wireframes
+<p class="eyebrow">Onboarding concepts + wireframes</p>
 
 ### How to ask the right questions
 
-It's worth noting here that Wunder's primary form of engagement is in group conversations, similar to topic-specific parenting groups on Facebook.
+It’s worth noting here that Wunder’s primary form of engagement is in group conversations, similar to topic-specific parenting groups on Facebook.
 
-Exploratory research in advance of design revealed that we would be mostly targeting caregivers who are already familiar with their children's diagnoses and specific issues. As such, the most straightforward approach was simply to ask users directly about their family situations.
+Exploratory research in advance of design revealed that we would be mostly targeting caregivers who are already familiar with their children’s diagnoses and specific issues. As such, the most straightforward solution seemed to be to ask demographic and identifying questions, then give users a selection of groups to join and populate their home screen.
 
-In order to give the most specific recommendations we could, we also divided users into four different groups — parents, educators, "here for me," or "other" — which determined the demographic questions they'd be asked and the groups that would be recommended to them.
+![](/images/onboarding-flow/frame-2751-6c0e7d.png)
 
-Once groups are chosen, users are offered an opportunity to check out the community guidelines. Whether or not they explore this option, they're still informed that communities have guidelines at all — a subtle but important signal that the community takes safety seriously.
+In order to give the most specific recommendations we could, we also divided users into four different groups — parents, educators, “here for me”, or “other” — which determined the demographic questions they’d be asked. In addition to specificity, this was also a way to ensure content stays relevant to how a user identifies. At this point, all users are also able to optionally indicate which types of learning and thinking differences they interface with, while being informed of what such data would be used for.
 
----
+Once groups are chosen, users are offered an opportunity to check out the community guidelines. Whether or not they explore this option, they’re still informed that communities have guidelines at all and are actively moderated.
 
-## Home screen strategy + wireframes
+<p class="eyebrow">Home screen strategy + wireframes</p>
 
 ### Prioritizing engagement and participation
 
-Originally, upon completing onboarding, users were to be met with a number of new groups to join, latest content from the groups they've already joined, links to relevant content on Understood's main site, and expert recommendations.
+Originally, upon completing onboarding, users were to be met with a number of new groups to join, latest content from the groups they’ve already joined, links to relevant content on Understood’s main site, and engagement modules. The initial iteration of the homepage was an aggregate feed of new or recently interacted with posts, interspersed with modules that would recommend groups, site content, or unique media. This way, users would theoretically be kept engaged by interest in staying current with topics they followed during onboarding.
 
-However, input from interviews suggested that users may in fact be more likely to want to lurk and assess the tone of the community before chiming in. To manage this, I proposed a "terraced" feed that would begin with the most engaging content possible — the communities users were already part of — and ease gradually into external content and new recommendations.
+![](/images/onboarding-flow/u-aggregate-feed-85fe4f.gif)
 
-At this point, we also introduced an "explore" page that was almost purely a news feed, so if users want to engage solely with their existing group and topic selection, they were free to do so.
+However, input from interviews suggested that users may in fact be more likely to want to lurk and assess the tone of the community before chiming in. To manage this, I proposed a “terraced” feed that would give equal emphasis to new posts, expert involvement, attempts at engaging users in new groups and topics, and website content. This was handled by chopping the vertical feed into carousels instead of long scrolls, thus making each section the same height and giving users equal opportunity to engage how they like.
 
----
+At this point, we also introduced an “explore” page that was almost purely a news feed, so if users want to engage solely with their existing group and topic selection, they were free to do so.
 
-## Iteration
+![](/images/onboarding-flow/u-feed-5b9d76.gif)
+
+<p class="eyebrow">Iteration</p>
 
 ### Rebranding and shorter flows
 
-Upon review, it was determined that the onboarding flow was not only asking too many questions of users, but asking for more data than our back end developers could reasonably apply to group recommendations:
+Upon review, it was determined that the onboarding flow was not only asking too many questions of users, but asking for more data than our back end developers could reasonably apply to group recommendations. To remedy this, we had to remove a significant number of user inputs. Most notably:
 
 - Asking for experience level with learning and thinking differences felt too vague.
-- "Location" had to be changed from predictive entry to zip code for easier tech-side parsing.
+- “Location” had to be changed from predictive entry to zip code for easier tech-side parsing.
 - Asking for diagnoses bordered a little too closely on personal health information, which was not only a bit invasive, but also had the potential for HIPAA involvement.
 
-Since we were now asking for less data, it also became possible for us to fit multiple user identities on the screen at the same time and allow users to pick any number that apply to them. Conveniently, this also made the selection feel less high-stakes.
+![](/images/onboarding-flow/frame-13-4e8eed.png)
 
-As a final added touch, we converted the group join module to a series of carousels, so users can figure out what topics interest them more immediately without having to scroll through a long list of options.
+Since we were now asking for less data, it also became possible for us to fit multiple user identities on the screen at the same time and allow users to pick any number that apply to them. Conveniently, the team working on updates to Understood’s main site were also putting together a similarly-purposed identification tool, so we were able to collaborate and create a consistent experience across platforms.
 
-All of these experiential changes coincided with the creation of an entirely new visual identity for the app and its marketing materials. Since the app was subject to our existing design system, both the design system and the app's visual language were updated simultaneously.
+As a final added touch, we converted the group join module to a series of carousels, so users can figure out what topics interest them more immediately without having to scroll through a long list of cards.
 
-I used this moment as an opportunity to move onboarding to production-level design, while our principal designer used it as an opportunity to polish the homepage and finish making decisions around how the feed would behave.
+![](/images/onboarding-flow/slide-16_9---1-0a70fd.png)
 
----
+All of these experiential changes coincided with the creation of an entirely new visual identity for the app and its marketing materials. Since the app was subject to our existing design system, both of which were used to create wireframes, in a lot of cases we were able to simply modify or create Figma variations for existing components. However, we were also given a ton of freedom to explore new shapes, textures, and element styles, creating first and systematizing what works best later on.
 
-## Measuring success
+I used this moment as an opportunity to move onboarding to production-level design, while our principal designer used it as an opportunity to polish the homepage and finish making decisions around how its module selection should work.
+
+<p class="eyebrow">Measuring success</p>
 
 ### Users got the picture quickly
 
-Once the app experience as a whole was tied up and the rebrand was applied, I linked the screens together in Figma to create an interactive prototype for mediated usability testing. Our UX researcher conducted 5 moderated tests with participants recruited from Understood's existing community.
+Once the app experience as a whole was tied up and the rebrand was applied, I linked the screens together in Figma to create an interactive prototype for mediated usability testing. Our UX researcher, both designers, and even an intern conducted these tests with eight individuals over the course of two weeks, focusing mostly on whether the purpose and expected next steps in all areas of the app were clear.
 
-We ended up with a 100% completion rate for each of the user tasks. When asked, users also fully understood why specific groups were recommended to them during onboarding, and saw that link continue into the feed — which was the core goal of the whole exercise.
+We ended up with a 100% completion rate for each of the user tasks. When asked, users also fully understood why specific groups were recommended to them during onboarding, and saw that link continue into the homepage, with no concerns about trust.

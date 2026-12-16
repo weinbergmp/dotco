@@ -9,6 +9,10 @@ export const collections = {
       description: z.string(),
       date: z.coerce.date(),
       tags: z.array(z.string()).optional(),
+      /** Gallery thumbnail (path under /public) */
+      cover: z.string().optional(),
+      /** Large image shown beneath the title on the case study page */
+      hero: z.string().optional(),
       figmaUrl: z.string().url().optional(),
       githubUrl: z.string().url().optional(),
       storybookUrl: z.string().url().optional(),
