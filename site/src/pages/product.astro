@@ -1,26 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const projects = [
   {
     title: 'ONBOARDING FLOW',
     sub: 'for Wunder by Understood (2020-2021)',
-    href: null,
+    href: `${base}/work/onboarding-flow`,
   },
   {
     title: 'ATHLETE KIOSK',
     sub: 'for RepOne Strength (2018)',
-    href: null,
+    href: `${base}/work/athlete-kiosk`,
   },
   {
     title: 'LEARNING PLATFORM',
     sub: 'for Resistance School (2017-2018)',
-    href: null,
+    href: `${base}/work/learning-platform`,
   },
   {
     title: 'CONFIGURATOR REFRESH',
     sub: 'for Lovesac (2019)',
-    href: null,
+    href: `${base}/work/lovesac-configurator`,
   },
 ];
 ---
