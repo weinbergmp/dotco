@@ -19,8 +19,9 @@ const base = import.meta.env.BASE_URL;
 
 const navLinks = [
   { href: `${base}/`, label: 'Home' },
-  { href: `${base}/design-system/`, label: 'Design System' },
-  { href: 'https://github.com/weinbergmp/dotco', label: 'GitHub ↗', external: true },
+  { href: `${base}/design-systems/`, label: 'Design Systems' },
+  { href: `${base}/product/`, label: 'Product Design' },
+  { href: `${base}/design-system/`, label: 'DS Showcase' },
 ];
 ---
 
@@ -76,19 +77,11 @@ const navLinks = [
       <div class="site-footer-inner">
         <p>© {new Date().getFullYear()} Matt Weinberg</p>
         <ul class="site-footer-links">
-          <li>
-            <a href="https://github.com/weinbergmp/dotco" target="_blank" rel="noopener noreferrer">
-              GitHub ↗
-            </a>
-          </li>
-          <li>
-            <a href="https://www.figma.com/design/6DfjO97AMa9gDVUp3QOw8l/MPW-Design-System" target="_blank" rel="noopener noreferrer">
-              Figma ↗
-            </a>
-          </li>
-          <li>
-            <a href={`${base}/design-system/`}>Design System</a>
-          </li>
+          <li><a href="mailto:matt@mattweinberg.co">matt@mattweinberg.co</a></li>
+          <li><a href="https://linkedin.com/in/weinbergmp" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href="https://medium.com/@weinberg.mp" target="_blank" rel="noopener noreferrer">Medium ↗</a></li>
+          <li><a href="https://github.com/weinbergmp/dotco" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href="https://www.figma.com/design/6DfjO97AMa9gDVUp3QOw8l/MPW-Design-System" target="_blank" rel="noopener noreferrer">Figma ↗</a></li>
         </ul>
       </div>
     </footer>

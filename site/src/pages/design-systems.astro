@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const projects = [
+  {
+    title: 'FLEXIBLE COMPONENTS',
+    sub: 'for Angi (2023-2024)',
+    href: `${base}/work/flexible-components`,
+  },
+  {
+    title: 'TOKENS, PALETTES, + THEMES',
+    sub: 'for Understood (2020-2021)',
+    href: `${base}/work/tokens-palettes-and-themes`,
+  },
+  {
+    title: 'COMPONENT LIBRARY REFRESH',
+    sub: 'for Understood (2021)',
+    href: `${base}/work/design-system-refresh`,
+  },
+  {
+    title: 'BRAND REFRESH + MERGE',
+    sub: 'a client project for 17seconds (2022)',
+    href: `${base}/work/17seconds-brand-refresh`,
+  },
+  {
+    title: 'DIGITAL STYLE GUIDE',
+    sub: 'for Lovesac (2019)',
+    href: null, // NDA / no case study page
+  },
+];
+---
+
+<Base
+  title="Design Systems — M/W"
+  description="Design systems work by Matt Weinberg."
+  currentPath="/design-systems/"
+>
+  <div class="gallery-page">
+    <header class="gallery-header">
+      <h1 class="gallery-title">DESIGN SYSTEMS</h1>
+    </header>
+    <ul class="gallery-list">
+      {projects.map((p) => (
+        <li class="gallery-item">
+          {p.href ? (
+            <a href={p.href} class="gallery-link">
+              <span class="gallery-item-title">{p.title}</span>
+              <span class="gallery-item-sub">{p.sub}</span>
+            </a>
+          ) : (
+            <span class="gallery-link gallery-link--no-link">
+              <span class="gallery-item-title">{p.title}</span>
+              <span class="gallery-item-sub">{p.sub}</span>
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .gallery-page {
+    max-width: 680px;
+    margin-inline: auto;
+    padding-inline: var(--mw-page-padding);
+    padding-block: var(--mw-space-16);
+  }
+
+  .gallery-header {
+    margin-bottom: var(--mw-space-10);
+  }
+
+  .gallery-title {
+    font-family: var(--mw-font-heading);
+    font-size: clamp(var(--mw-font-size-h3), 6vw, var(--mw-font-size-h2));
+    letter-spacing: var(--mw-letter-spacing-heading);
+  }
+
+  .gallery-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .gallery-item {
+    border-top: var(--mw-border-width) solid var(--mw-border-color);
+  }
+
+  .gallery-item:last-child {
+    border-bottom: var(--mw-border-width) solid var(--mw-border-color);
+  }
+
+  .gallery-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mw-space-1);
+    padding-block: var(--mw-space-6);
+    text-decoration: none;
+    transition: opacity var(--mw-duration) var(--mw-easing);
+  }
+
+  a.gallery-link:hover {
+    opacity: 0.6;
+  }
+
+  .gallery-link--no-link {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .gallery-item-title {
+    font-family: var(--mw-font-heading);
+    font-size: var(--mw-font-size-h4);
+    letter-spacing: var(--mw-letter-spacing-heading);
+    color: var(--mw-color-black);
+  }
+
+  .gallery-item-sub {
+    font-family: var(--mw-font-body);
+    font-size: var(--mw-font-size-sm);
+    color: var(--mw-color-gray);
+  }
+</style>

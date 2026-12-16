@@ -1,172 +1,112 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { HomeAccordions } from '../components/HomeAccordions';
 
-const workEntries = await getCollection('work');
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Base
-  title="Matt Weinberg — Design Systems Designer"
-  description="Design Systems Designer building coherent, accessible component systems for the modern web."
-  currentPath={`${base}/`}
+  title="M/W — Matt Weinberg"
+  description="New York-based Product Designer + Design Technologist building AI tools and design systems."
+  currentPath="/"
 >
-  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
-  <section aria-label="Introduction">
-    <div class="hero">
-      <p class="hero-eyebrow">Design Systems Designer</p>
-      <h1 class="hero-title">Matt<br />Weinberg</h1>
-      <p class="hero-subtitle">
-        Building coherent, accessible component systems — tokens, Figma libraries,
-        and production React components that speak the same language.
-      </p>
-      <div class="hero-actions">
-        <a href={`${base}/design-system/`} class="btn-primary-link">
-          View Design System →
-        </a>
-        <a
-          href="https://github.com/weinbergmp/dotco"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary-link"
-        >
-          GitHub ↗
-        </a>
-        <a
-          href="https://www.figma.com/design/6DfjO97AMa9gDVUp3QOw8l/MPW-Design-System"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary-link"
-        >
-          Figma File ↗
-        </a>
+  <div class="home">
+
+    <!-- Hero -->
+    <section class="home-hero">
+      <h1 class="home-heading">Hi, I'm Matt.</h1>
+      <div class="home-bio">
+        <p>
+          I'm a New York-based Product Designer + Design Technologist spearheading and building
+          AI tools for <a href="https://rakuten.com" target="_blank" rel="noopener noreferrer">Rakuten</a>'s
+          design system. I've also built systems and features for{' '}
+          <a href={`${base}/work/flexible-components`}>Angi</a>,{' '}
+          <a href={`${base}/work/17seconds-brand-refresh`}>17seconds</a>,{' '}
+          <a href={`${base}/work/design-system-refresh`}>Understood</a>,
+          and Lovesac, among others.
+        </p>
+        <p>
+          My best work (and the most fun I have as a designer) comes from empowering others to do
+          their best work, building products for equity + inclusion, and finding ways to revive the
+          Wild West joy of Web 1.0 in today's internet.
+        </p>
+        <p>Feel free to reach out about talks, conferences, or just to say hi!</p>
       </div>
-    </div>
-  </section>
-
-  <hr class="section-divider" style="margin-inline: var(--mw-page-padding);" />
-
-  <!-- ── About ─────────────────────────────────────────────────────────── -->
-  <section aria-labelledby="about-heading">
-    <div class="section">
-      <p class="section-label">About</p>
-      <div class="about-grid">
-        <h2 id="about-heading" class="section-title">
-          Systems thinking,<br />component precision.
-        </h2>
-        <div class="about-body">
-          <p>
-            I focus on the layer between design and engineering — building the
-            shared vocabulary that lets both disciplines move faster without
-            losing consistency. That means design tokens, component APIs,
-            accessibility, and documentation that actually gets used.
-          </p>
-          <p>
-            This site is built with its own design system: the same tokens,
-            components, and type scale you can explore in the Design System
-            section are what you're looking at right now.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="section-divider" style="margin-inline: var(--mw-page-padding);" />
-
-  <!-- ── Work ──────────────────────────────────────────────────────────── -->
-  {workEntries.length > 0 && (
-    <section aria-labelledby="work-heading">
-      <div class="section">
-        <p class="section-label">Work</p>
-        <h2 id="work-heading" class="section-title">Featured projects</h2>
-        <div class="work-grid">
-          {workEntries.map((entry) => (
-            <a href={`${base}/work/${entry.id}/`} class="work-card">
-              {entry.data.tags && (
-                <ul class="work-card-tags" aria-label="Tags">
-                  {entry.data.tags.map((tag: string) => (
-                    <li class="work-card-tag">{tag}</li>
-                  ))}
-                </ul>
-              )}
-              <h3 class="work-card-title">{entry.data.title}</h3>
-              <p class="work-card-desc">{entry.data.description}</p>
-            </a>
-          ))}
-        </div>
+      <div class="home-cta">
+        <a href="mailto:matt@mattweinberg.co" class="btn-primary">Let's Chat.</a>
       </div>
     </section>
-  )}
+
+    <hr class="section-divider" />
+
+    <!-- Accordions: Projects / Experience / Speaking -->
+    <section class="home-accordions">
+      <HomeAccordions client:load />
+    </section>
+
+  </div>
 </Base>
 
 <style>
-  .btn-primary-link {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--mw-font-body);
-    font-size: var(--mw-font-size-md);
-    font-weight: var(--mw-font-weight-bold);
-    color: var(--mw-color-white);
-    background: var(--mw-color-black);
-    border: 1px solid var(--mw-color-black);
-    border-radius: var(--mw-radius-pill);
-    padding: 0.75em 1.8em;
-    text-decoration: none;
-    transition:
-      background var(--mw-duration) var(--mw-easing),
-      border-color var(--mw-duration) var(--mw-easing);
+  .home {
+    max-width: 680px;
+    margin-inline: auto;
+    padding-inline: var(--mw-page-padding);
   }
 
-  .btn-primary-link:hover {
-    background: var(--mw-color-accent);
+  .home-hero {
+    padding-block: var(--mw-space-16);
+  }
+
+  .home-heading {
+    font-family: var(--mw-font-heading);
+    font-size: clamp(var(--mw-font-size-h3), 8vw, var(--mw-font-size-h1));
+    letter-spacing: var(--mw-letter-spacing-heading);
+    line-height: 1.1;
+    margin-bottom: var(--mw-space-8);
+  }
+
+  .home-bio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mw-space-4);
+    font-family: var(--mw-font-body);
+    font-size: var(--mw-font-size-base);
+    line-height: var(--mw-line-height-body);
+    margin-bottom: var(--mw-space-8);
+  }
+
+  .home-cta {
+    display: flex;
+    gap: var(--mw-space-3);
+  }
+
+  /* Primary button — anchors styled to match DS Button/primary */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--mw-space-2) var(--mw-space-6);
+    font-family: var(--mw-font-body);
+    font-size: var(--mw-font-size-sm);
+    font-weight: var(--mw-font-weight-bold);
+    letter-spacing: 0.01em;
+    border: var(--mw-border-width) solid var(--mw-color-black);
+    border-radius: var(--mw-radius-pill);
+    background-color: var(--mw-color-black);
+    color: var(--mw-color-white);
+    text-decoration: none;
+    transition: background-color var(--mw-duration) var(--mw-easing),
+                border-color var(--mw-duration) var(--mw-easing);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--mw-color-accent);
     border-color: var(--mw-color-accent);
     opacity: 1;
   }
 
-  .btn-secondary-link {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--mw-font-body);
-    font-size: var(--mw-font-size-md);
-    color: var(--mw-color-black);
-    background: transparent;
-    border: 1px solid var(--mw-color-black);
-    border-radius: var(--mw-radius-pill);
-    padding: 0.75em 1.8em;
-    text-decoration: none;
-    transition:
-      background var(--mw-duration) var(--mw-easing),
-      color var(--mw-duration) var(--mw-easing);
-  }
-
-  .btn-secondary-link:hover {
-    background: var(--mw-color-black);
-    color: var(--mw-color-white);
-    opacity: 1;
-  }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--mw-space-16);
-    align-items: start;
-  }
-
-  .about-body p {
-    font-size: var(--mw-font-size-md);
-    line-height: var(--mw-line-height-body);
-    margin-bottom: var(--mw-space-4);
-    opacity: 0.75;
-  }
-
-  .about-body p:last-child {
-    margin-bottom: 0;
-  }
-
-  @media (max-width: 767px) {
-    .about-grid {
-      grid-template-columns: 1fr;
-      gap: var(--mw-space-6);
-    }
+  .home-accordions {
+    padding-block: var(--mw-space-6) var(--mw-space-16);
   }
 </style>

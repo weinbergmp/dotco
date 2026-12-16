@@ -1,0 +1,56 @@
+---
+title: "Component Library Refresh"
+description: "a design systems project for Understood (2021)"
+date: 2021-06-01
+tags: ["Design Systems", "Information Architecture", "Figma", "Understood"]
+---
+
+## Understanding the problem
+
+### Identifying navigational pain points
+
+As Understood started rebranding for consistency across our product suite, I'd begun to notice that designers were building large new features completely from scratch despite complex components existing in our library. This was alarming — it meant inconsistency was creeping into production, and that our design system wasn't serving its core purpose.
+
+In order to learn more about my observations and get to the root of the problems, I included the entire UX and front-end teams (and one intern) in usability tests. These tests measured time to task completion, success rate, and subjective confidence when finding components.
+
+---
+
+## Architectural challenges
+
+### Styles and components were difficult to locate
+
+The most common complaint from both designers and developers was that our components were spread across not one, but four differently-named libraries divided by programming language. While this made organizational sense from an engineering standpoint, it created a significant cognitive burden for anyone who wanted to use the system holistically.
+
+It's important to note that Understood is an organization especially dedicated to accessibility and inclusivity, as well as one that makes liberal use of lean experimentation. By not reusing components, designers were inadvertently undermining both values — introducing inconsistent accessibility patterns and making A/B tests harder to reason about.
+
+---
+
+## System restructuring, success metrics
+
+### Alignment of taxonomy across the whole system
+
+To solve this problem, I audited our existing components and mapped them into a single-repository structure broken down using [Atomic Design](https://bradfrost.com/blog/post/atomic-web-design/)-style classifications. Though a single repo was the most compelling solution conceptually, I needed to validate it before committing the team to a large structural change.
+
+In order to confirm that this was the best solution for us, I created a prototype version of this mapping using Zeroheight and used it to repeat my initial usability tests. To my surprise, time-to-task dropped by roughly 60% across all participants, and subjective confidence scores improved dramatically.
+
+---
+
+## Making it happen
+
+### A brand new library structure
+
+To solve for design concerns, I decided to organize all of our components into a single, atomically-divided library in Figma. On the engineering side, the atomic structure would be repeated across library files divided by framework — but each library would map 1:1 with the same taxonomy, so designers and developers would always be speaking the same language.
+
+In order to bridge the disparities between design and dev, I linked each component in Figma to its documentation page in Zeroheight, which guides engineers to where components live in code.
+
+Cleaning this way allows developers to transfer components from languages we're deprecating in our stack to our current framework project-by-project instead of wholesale, saving us cleanup work later.
+
+---
+
+## Proactive refinements
+
+### Synthesizing, refactoring, and pruning
+
+Once what we already had was cleaned up, the final step would be to combine duplicates and near-duplicates into master components based on function rather than form. When these are identified, variations that served a single use case would be absorbed as variants of a more general parent component.
+
+This was completed in Figma, but I'd parted ways with Understood before this vision could be realized in code. However, seeing designers start to use components from the new Figma library in features they were building — without being asked to — was a satisfying sign that the restructure was already working.

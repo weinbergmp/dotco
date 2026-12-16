@@ -1,0 +1,66 @@
+---
+title: "Tokens, Palettes, and Themes"
+description: "a design systems project for Understood (2020-2021)"
+date: 2021-01-01
+tags: ["Design Systems", "Tokens", "Dark Mode", "Understood"]
+---
+
+## Problem space
+
+### Dark mode as a lever for flexible theming
+
+Initially, dark mode was an accessibility-minded request from leadership meant to accommodate vision-impaired users on our site. However, our tech organization also envisioned it as a first step toward a broader theming system that could support Understood's growing product suite — different products with different visual personalities, but sharing the same underlying components.
+
+I plotted out dark mode manually before codifying, eventually discovering that light mode background colors follow a pattern called "altitude," where containers continually become lighter or more saturated the higher they are in a visual hierarchy. Dark mode inverts this pattern. This discovery shaped our entire token naming strategy.
+
+---
+
+## Technical approach
+
+### A design-led pipeline built on tokens
+
+In order to implement theming, we created our own tokens framework using CSS color variables named after a color's purpose rather than its appearance. We then plugged them into Figma's [Themer](https://www.figma.com/community/plugin/731176548847708198/themer) plugin in order to preview and iterate on themes directly in Figma without needing to touch code.
+
+One of our developers then hand-built a version of Themer that ingests colors from Figma, translates them into a format that our tech stack can consume more easily, and sends the updates to GitHub. With this pipeline, a designer could change a color in Figma and have it shipped to production within minutes.
+
+---
+
+## Developer feedback, workflow analysis
+
+### New tokens were hard to use and understand
+
+In the months after launch, I had been asked by almost every member of our front-end team how to match palette changes in designs in the codebase, as technical documentation did not yet exist. After fielding the same question repeatedly, I ran a structured interview series with our front-end team to understand exactly where the workflow was breaking down.
+
+What I found was that the token names, while intuitive to designers, were opaque to engineers — particularly around how semantic names mapped to actual values, and which tokens were expected to be overridden per theme vs. which were global constants.
+
+---
+
+## Adapting to technical needs
+
+### Proven solutions that scale
+
+Shortly after discovering our workflow gaps, it was announced that our tech team would be adjusting front-end web frameworks, and that we were slated to build a mobile-native app in the near future. Our hand-built pipeline was not equipped to handle multi-platform output.
+
+We decided in this case not to reinvent the wheel, and in order to scale with our products, we adopted Amazon's Style Dictionary in order to export styles to any language, as well as Zeroheight to directly document which tokens to use and where.
+
+Finally, we decided to extend our use of tokens from basic style declarations to fully styling components using tokens. This way, we could make use of Style Dictionary to export more complicated items like component-level tokens to any framework we needed.
+
+---
+
+## A mismatch of needs
+
+### Designers had trouble accurately employing our color palette
+
+While this new tokens pipeline was being built, it was revealed that our designers did not find the color variables intuitive. Variables were understood as static names assigned to multiple colors, and when the pipeline updated colors, designers weren't sure which Figma styles would change and which wouldn't.
+
+To make matters more complicated, the product suite updates were accompanied by visual identity updates that our somewhat-constrained variable palette no longer reflected. It became clear that we needed a new palette — one that communicated intent more clearly to both designers and developers.
+
+---
+
+## Applying traditional UX concepts to design systems
+
+### Workshopping, testing, and implementing a palette that works
+
+In order to arrive at palette consensus, I gathered our whole UX and front-end teams and led a workshop to find a color system that worked for all of us. We started with a purely generative session that produced a wide range of approaches, then voted on a shortlist of three and built functional prototypes of each.
+
+After only one round of feedback, we settled on a new palette, which we use to this very day. It preserves the technical approach we developed based on engineers' feedback, but allows designers to use Figma color styles as intuitive aliases to semantic tokens — so changing a brand color updates every component that references it automatically.

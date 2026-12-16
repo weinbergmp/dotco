@@ -1,0 +1,52 @@
+---
+title: "Flexible Components"
+description: "a design systems project for Angi (2023-2024)"
+date: 2024-01-01
+tags: ["Design Systems", "Components", "Figma", "Angi"]
+---
+
+## Understanding the problem
+
+### A modal is a modal is a modal
+
+For much of my time at Angi, our design system contained a fixed set of modals as a response to designers having to create bespoke ones for every feature. For a while, designers appreciated the ability to quickly grab a modal and move on. However, as features grew in complexity, the modals grew with them — but only by accumulation, not by consolidation. We ended up with a large library of modals that was difficult to navigate and even harder to maintain.
+
+Additionally, while inspecting the design system for the first time, one colleague remarked "a modal is a modal is a modal, right? Why do we have so many different modals?" Upon hearing this, it occurred to me that this was actually exactly the question we'd been dancing around. The answer, as it turned out, was that our modals had grown to accommodate every need rather than to satisfy any need well.
+
+Modals weren't the only component with this problem, either — Lists, Cards, and Hero Sections also fell victim to style limitations, no matter how adjustable they may have been.
+
+---
+
+## Testing the waters
+
+### Designers prefer to compose, not assemble
+
+In order to get to the root of the problem, I ran usability tests on five other designers. In this test, participants would be asked to recreate an example modal/card in three different ways: once using our existing library, once using a drag-and-drop prototype I'd built, and once using a blank canvas.
+
+When attempting to use our existing system, participants' first instinct was to quickly grab something in the ballpark of the example, then immediately break it and mold it into the final product. The result was usually close — but not quite right, and the process was frustrating. The blank canvas method gave people the most flexibility but took the most time by far.
+
+For this very reason, the drag-and-drop method was unanimously preferred and won out by a landslide. None preferred the existing library's offerings.
+
+---
+
+## Collaborating with engineers
+
+### Design components as API contracts
+
+Drag-and-drop flexible modals introduced a whole new paradigm of components that was brand new to Angi: collections of containers instead of tweakable but fully-formed. In order to make this type of component work in code, engineers needed to understand the exact logic of what could be dropped where, what combinations were invalid, and what constraints applied.
+
+Thus (based on a suggestion from a colleague), I included component data contracts in my otherwise-standard specs that lay out each container's logic, restrictions, behaviors, and data sources. In addition to this, I went through an extra round of review with engineering leads before specs went to the full team.
+
+Data contracts at Angi are expressed using rough pseudocode, broken out in a way that can be parsed more easily than a normal JSON API contract. Engineers seemed to appreciate the added specificity.
+
+---
+
+## How it turned out
+
+### Components as fast as our designers
+
+Flexible Modals were designed and documented in a focused two-week period, and committed to code across web, iOS, and Android shortly afterwards, then launched everywhere simultaneously. The old set of modals was deprecated and retired with no migration period — a first for Angi.
+
+Before any code was written, I used the new Modal to recreate some more complex custom Modals that already existed in our products and reviewed my results with other designers to quadruple-check that everything we'd need could actually be expressed.
+
+Upon launch, designers immediately started not only using the modals, but pushing them to the end of their capabilities; lots of positive feedback came through in live design reviews. Since this project, flexible containers have been extended to Lists and Cards as well, with Hero Sections on the roadmap.
