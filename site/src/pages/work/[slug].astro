@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
+import Band from '../../components/Band.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('work');
@@ -29,11 +30,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
     )}
 
-    <div class="case-body mw-surface-inverse mw-prose">
-      <div class="case-body-inner mw-measure-reading">
-        <Content components={{ img: Img }} />
-      </div>
-    </div>
+    <!-- Each <Band theme="…"> in the MDX is a full-bleed section with its own background. -->
+    <Content components={{ img: Img, Band }} />
   </article>
 </Base>
 

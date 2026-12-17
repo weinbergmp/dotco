@@ -1,0 +1,19 @@
+---
+// A full-bleed section of a case study. Wrap MDX content in it to give that
+// stretch of the page its own background (the theme also sets the text,
+// heading and link colors — see `.mw-section` in the design system).
+//
+//   <Band theme="accent"> … </Band>
+//
+// Themes: page | muted | gray | accent | inverse | inverse-strong | inverse-soft
+interface Props {
+  theme?: 'page' | 'muted' | 'gray' | 'accent' | 'inverse' | 'inverse-strong' | 'inverse-soft';
+}
+const { theme = 'page' } = Astro.props;
+---
+
+<section class="case-band mw-section mw-prose" data-theme={theme}>
+  <div class="case-band-inner mw-measure-reading">
+    <slot />
+  </div>
+</section>

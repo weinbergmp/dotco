@@ -484,26 +484,28 @@
 .gallery-card-sub { margin-top: var(--mw-space-4); }
 
 /* =========================================================================
-   Case study pages — white title band + hero, then an inverse (dark) band
-   with a reading-width column.
+   Case study pages — white title band + hero, then a stack of themed bands,
+   each with a reading-width column.
    ========================================================================= */
 
 .case-head { padding: var(--mw-space-24) var(--mw-page-padding) 0; }
 .case-head-inner { margin-inline: auto; }
 .case-title { text-transform: uppercase; margin-bottom: var(--mw-space-8); }
 .case-sub { margin-top: var(--mw-space-4); }
-.case-hero { padding: var(--mw-space-16) var(--mw-page-padding) 0; }
+.case-hero { padding: var(--mw-space-16) var(--mw-page-padding) var(--mw-space-12); }
 .case-hero img { width: 100%; height: auto; display: block; }
 
-.case-body {
-  margin-top: var(--mw-space-16);
-  padding: var(--mw-space-24) var(--mw-page-padding) var(--mw-space-32);
-}
-.case-body-inner { margin-inline: auto; }
-.case-body p { margin-bottom: var(--mw-space-4); }
-.case-body h3 { color: var(--mw-text-muted-on-inverse); margin: var(--mw-space-8) 0; }
-.case-body .mw-eyebrow,
-.case-body h2 {                      /* markdown "##" headings read as eyebrows */
+/* Bands (see Band.astro + `.mw-section` in the design system): full-bleed
+   sections, each with its own background. Text sections get generous padding;
+   a band that starts or ends with an image sits closer to the edge. */
+.case-band { padding: var(--mw-space-24) var(--mw-page-padding); }
+.case-band:has(> .case-band-inner > :first-child img) { padding-top: var(--mw-space-12); }
+.case-band:has(> .case-band-inner > :last-child img) { padding-bottom: var(--mw-space-12); }
+.case-band-inner { margin-inline: auto; }
+.case-band p { margin-bottom: var(--mw-space-4); }
+.case-band h3 { margin: var(--mw-space-8) 0; }
+.case-band .mw-eyebrow,
+.case-band h2 {                      /* markdown "##" headings read as eyebrows */
   font-family: var(--mw-font-body);
   font-style: italic;
   font-size: var(--mw-font-size-eyebrow);
@@ -512,14 +514,13 @@
   margin-top: var(--mw-space-24);
   margin-bottom: 0;
 }
-.case-body .mw-eyebrow:first-child { margin-top: 0; }
-.case-body-inner > p:first-child + .mw-eyebrow { margin-top: var(--mw-space-16); }
-.case-body img { width: 100%; height: auto; display: block; margin: var(--mw-space-8) 0 var(--mw-space-4); }
-.case-body .mw-small { margin-bottom: var(--mw-space-8); }
-.case-body ul { margin: 0 0 var(--mw-space-4) 1.25em; }
-.case-body li { margin-bottom: var(--mw-space-2); }
-.case-body blockquote { margin-bottom: var(--mw-space-4); }
-.case-back { display: inline-block; margin-top: var(--mw-space-16); color: var(--mw-text-muted-on-inverse); }
+.case-band .mw-eyebrow:first-child { margin-top: 0; }
+.case-band img { width: 100%; height: auto; display: block; margin: var(--mw-space-8) 0 var(--mw-space-4); }
+.case-band-inner > :first-child img { margin-top: 0; }
+.case-band .mw-small { margin-bottom: var(--mw-space-8); }
+.case-band ul { margin: 0 0 var(--mw-space-4) 1.25em; }
+.case-band li { margin-bottom: var(--mw-space-2); }
+.case-band blockquote { margin-bottom: var(--mw-space-4); }
 
 /* ── Mobile ─────────────────────────────────────────────────────────────── */
 

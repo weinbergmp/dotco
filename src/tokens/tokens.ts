@@ -55,9 +55,29 @@ export const surface = {
   page: color.white,
   /** Muted page / card background (the live home page) */
   muted: color.grayLight,
+  /** Mid-gray case-study bands */
+  gray: color.gray,
+  /** Blue case-study bands */
+  accent: color.accent,
   /** Dark bands and the footer */
   inverse: color.black,
 } as const;
+
+/**
+ * Section themes (CSS: `.mw-section[data-theme="…"]`) — the background plus the
+ * text / heading / link colors that read on it.
+ */
+export const sectionTheme = {
+  page:             { bg: surface.page,    text: color.black, heading: color.black, link: color.black },
+  muted:            { bg: surface.muted,   text: color.black, heading: color.black, link: color.black },
+  gray:             { bg: surface.gray,    text: color.black, heading: color.black, link: color.black },
+  accent:           { bg: surface.accent,  text: color.white, heading: color.gray,  link: color.gray },
+  inverse:          { bg: surface.inverse, text: color.white, heading: color.gray,  link: color.gray },
+  'inverse-strong': { bg: surface.inverse, text: color.white, heading: color.white, link: color.white },
+  'inverse-soft':   { bg: surface.inverse, text: color.gray,  heading: color.gray,  link: color.gray },
+} as const;
+
+export type SectionTheme = keyof typeof sectionTheme;
 
 export const text = {
   /** Default text */
