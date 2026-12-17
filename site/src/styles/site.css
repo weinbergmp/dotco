@@ -466,13 +466,8 @@
 .home-cta { margin-top: var(--mw-space-8); }
 .home-side { padding-top: 5.5vw; }
 
-/* Accordion panel content (the Accordion itself is styled by the DS) */
+/* Accordion panel content (the Accordion itself is styled by the DS; links use .mw-prose) */
 .accordion-list { list-style: none; display: flex; flex-direction: column; gap: var(--mw-space-4); }
-.accordion-list a {
-  color: inherit;
-  font-weight: var(--mw-font-weight-regular);
-}
-.accordion-list a:hover { opacity: var(--mw-link-hover-opacity); }
 
 /* =========================================================================
    Gallery pages (/design-systems, /product)
