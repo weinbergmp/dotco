@@ -84,7 +84,7 @@ const speaking = (
     {talks.map((t) => (
       <li key={t.href}>
         ↘︎{' '}
-        <a href={t.href} target="_blank" rel="noopener noreferrer">{t.title}</a>{' '}
+        <strong><a href={t.href} target="_blank" rel="noopener noreferrer">{t.title}</a></strong>{' '}
         ({t.meta})
       </li>
     ))}

@@ -94,6 +94,12 @@
   --mw-measure-reading: 46.5vw;   /* body column of a case study  (669px @ 1440) */
   --mw-measure-wide:    69.7vw;   /* title / gallery-card column (1004px @ 1440) */
   --mw-inset-page:      11vw;     /* side inset of the two-column home page */
+  /* Case-study image widths (measured at 1440 and 1920) */
+  --mw-measure-image:        47vw;                                  /* in the column (677px @ 1440) */
+  --mw-measure-image-wide:   70.5vw;                                /* wider than the column (1015px) */
+  --mw-measure-image-full:   calc(100vw - 2 * var(--mw-page-padding)); /* page padding to page padding (1354px) */
+  --mw-measure-image-grid:   97vw;                                  /* multi-image rows (1397px) */
+  --mw-measure-image-bleed:  100vw;                                 /* edge to edge */
 
   /* --- Border radius --- */
   --mw-radius-pill: 9999px;
@@ -271,6 +277,46 @@ a:hover {
 @media (max-width: 767px) {
   .mw-measure-reading,
   .mw-measure-wide { max-width: none; }
+}
+
+/* --- Media (images that can break out of the reading column) ---------------
+   `.mw-media` + data-size="column" (default) | "wide" | "full" | "bleed".
+   The image centers on its container, so it grows symmetrically past a
+   narrower column. `.mw-media-grid` lays several side by side
+   (data-cols="2" | "5"). Everything is full column width on mobile.        */
+.mw-media {
+  --mw-media-width: var(--mw-measure-image);
+  display: block;
+  width: var(--mw-media-width);
+  max-width: none;
+  height: auto;
+  margin-inline: calc((100% - var(--mw-media-width)) / 2);
+}
+.mw-media[data-size="wide"]  { --mw-media-width: var(--mw-measure-image-wide); }
+.mw-media[data-size="full"]  { --mw-media-width: var(--mw-measure-image-full); }
+.mw-media[data-size="bleed"] { --mw-media-width: var(--mw-measure-image-bleed); }
+
+.mw-media-grid {
+  --mw-media-width: var(--mw-measure-image-full);
+  --mw-media-gap: var(--mw-space-6);
+  display: grid;
+  grid-template-columns: repeat(var(--mw-media-cols, 2), minmax(0, 1fr));
+  gap: var(--mw-media-gap);
+  width: var(--mw-media-width);
+  margin-inline: calc((100% - var(--mw-media-width)) / 2);
+}
+.mw-media-grid[data-cols="2"] { --mw-media-cols: 2; }
+.mw-media-grid[data-cols="5"] {
+  --mw-media-cols: 5;
+  --mw-media-width: var(--mw-measure-image-grid);
+  --mw-media-gap: 1.6vw;
+}
+.mw-media-grid .mw-media { width: 100%; margin-inline: 0; }
+
+@media (max-width: 767px) {
+  .mw-media,
+  .mw-media-grid { width: 100%; margin-inline: 0; }
+  .mw-media-grid { grid-template-columns: 1fr; --mw-media-gap: var(--mw-space-4); }
 }
 
 /* --- Focus visible --- */

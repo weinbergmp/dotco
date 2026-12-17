@@ -12,4 +12,4 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const resolved = src.startsWith('/') && !src.startsWith(base + '/') ? `${base}${src}` : src;
 ---
 
-<img src={resolved} alt={alt} loading="lazy" decoding="async" {...rest} />
+<img class="mw-media" src={resolved} alt={alt} loading="lazy" decoding="async" {...rest} />

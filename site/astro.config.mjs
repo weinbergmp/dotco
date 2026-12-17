@@ -18,5 +18,12 @@ export default defineConfig({
       // Prevent duplicate React instances
       dedupe: ['react', 'react-dom'],
     },
+    // Base UI lives in the repo-root node_modules (next to its own copy of React).
+    // Bundle it through Vite during dev SSR so `dedupe` applies; otherwise Node
+    // loads it natively, it pulls in the root React, and hooks break
+    // ("Invalid hook call") against the site's React.
+    ssr: {
+      noExternal: ['@base-ui/react', '@base-ui/utils'],
+    },
   },
 });

@@ -22,6 +22,7 @@ const DEFAULTS = {
   ol: 'rise',
   blockquote: 'rise',
   img: 'mask',
+  Img: 'mask',   // <Img … data-size="wide" /> written as JSX in MDX
 };
 
 const isJsx = (n) => n.type === 'mdxJsxFlowElement' || n.type === 'mdxJsxTextElement';
@@ -44,7 +45,7 @@ function setReveal(node, value) {
 /** A paragraph whose only meaningful child is an image animates as the image (mask), not as text. */
 function isImageOnly(node) {
   const kids = (node.children ?? []).filter((c) => !(c.type === 'text' && !c.value.trim()));
-  return kids.length === 1 && tagOf(kids[0]) === 'img';
+  return kids.length === 1 && ['img', 'Img'].includes(tagOf(kids[0]));
 }
 
 function walk(node, inside) {

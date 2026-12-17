@@ -515,8 +515,17 @@
   margin-bottom: 0;
 }
 .case-band .mw-eyebrow:first-child { margin-top: 0; }
-.case-band img { width: 100%; height: auto; display: block; margin: var(--mw-space-8) 0 var(--mw-space-4); }
-.case-band-inner > :first-child img { margin-top: 0; }
+.case-band { overflow-x: clip; }       /* bleed images are 100vw (includes the scrollbar) */
+.case-band img,
+.case-band .mw-media-grid { margin-block: var(--mw-space-8) var(--mw-space-4); }
+.case-band-inner > :first-child img,
+.case-band-inner > .mw-media-grid:first-child { margin-top: 0; }
+.case-band-inner > :last-child img,
+.case-band-inner > .mw-media-grid:last-child { margin-bottom: 0; }
+.case-band .mw-media-grid .mw-small { margin: var(--mw-space-2) 0 0; }
+.case-band .mw-media-grid img { margin-block: 0; }
+/* A band that is just one edge-to-edge image has no padding */
+.case-band:has(> .case-band-inner > img[data-size="bleed"]:only-child) { padding: 0; }
 .case-band .mw-small { margin-bottom: var(--mw-space-8); }
 .case-band ul { margin: 0 0 var(--mw-space-4) 1.25em; }
 .case-band li { margin-bottom: var(--mw-space-2); }

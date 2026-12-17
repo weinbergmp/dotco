@@ -216,6 +216,12 @@ export const layout = {
   measureWide: '69.7vw',
   /** Side inset of the two-column home page */
   insetPage: '11vw',
+  /** Case-study image widths (full column width on mobile) */
+  measureImage: '47vw',
+  measureImageWide: '70.5vw',
+  measureImageFull: 'calc(100vw - 2 * 3vw)',
+  measureImageGrid: '97vw',
+  measureImageBleed: '100vw',
 } as const;
 
 // ---------------------------------------------------------------------------
