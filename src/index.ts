@@ -22,3 +22,4 @@ export * from './components/Switch';
 export * from './components/Slider';
 export * from './components/Tooltip';
 export * from './components/NumberField';
+export * from './components/Reveal';

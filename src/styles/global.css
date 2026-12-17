@@ -5,6 +5,9 @@
    ------------------------------------------------------------------------- */
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Almarai:wght@400;700&display=swap');
 
+/* Scroll-reveal animations (components/Reveal) */
+@import './reveal.css';
+
 /* -------------------------------------------------------------------------
    CSS Custom Properties (design tokens as CSS variables)
    These parallel src/tokens/tokens.ts so both JS and pure-CSS consumers
@@ -103,6 +106,13 @@
   /* --- Animation --- */
   --mw-duration: 0.4s;
   --mw-easing:   ease;
+
+  /* --- Motion: scroll reveal (see components/Reveal) --- */
+  --mw-motion-reveal-duration:   0.7s;
+  --mw-motion-reveal-easing:     cubic-bezier(0.22, 1, 0.36, 1);  /* ease-out, long tail */
+  --mw-motion-reveal-distance:   16px;    /* `rise`: how far content travels */
+  --mw-motion-reveal-stagger:    70ms;    /* gap between siblings / lines */
+  --mw-motion-reveal-mask-scale: 1.06;    /* `mask`: image starts this much larger */
 
   /* --- Links --- */
   --mw-link-underline-offset: 2px;

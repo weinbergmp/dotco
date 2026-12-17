@@ -302,6 +302,23 @@ export const animation = {
   easing: 'ease',
 } as const;
 
+/**
+ * Scroll-reveal motion (see components/Reveal). Used by the `rise`, `lines`
+ * and `mask` animations. CSS: `--mw-motion-reveal-*`.
+ */
+export const motion = {
+  reveal: {
+    duration: '0.7s',
+    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    /** `rise`: how far content travels */
+    distance: '16px',
+    /** Gap between siblings entering together, and between lines of a heading */
+    stagger: '70ms',
+    /** `mask`: images start this much larger and settle to 1 */
+    maskScale: 1.06,
+  },
+} as const;
+
 // ---------------------------------------------------------------------------
 // Breakpoints
 // ---------------------------------------------------------------------------
