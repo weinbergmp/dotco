@@ -7,6 +7,8 @@ figmaUrl: "https://www.figma.com/design/6DfjO97AMa9gDVUp3QOw8l/MPW-Design-System
 githubUrl: "https://github.com/weinbergmp/dotco"
 ---
 
+<Band theme="inverse">
+
 ## Overview
 
 The M/W Design System is a component library extracted from the visual language of mattweinberg.co. It covers the full design-to-code chain: design tokens defined in CSS and TypeScript, a Figma variable library that mirrors those tokens exactly, and 12 accessible React components built on top of them.
@@ -95,3 +97,5 @@ Every color is a token. Every radius is a token. The transition duration and eas
 **Dark mode.** The Figma variable collections are single-mode. Supporting dark mode would mean adding a second mode to the Color collection and creating semantic aliases for both light and dark values. The architecture supports it — it just hasn't been built yet.
 
 **Motion tokens.** The animation duration (`0.4s`) and easing (`ease`) are tokens, but there's no semantic layer. Something like `duration/fast`, `duration/base`, `easing/standard` would give more intentional control over motion throughout the system.
+
+</Band>

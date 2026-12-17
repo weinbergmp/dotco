@@ -55,9 +55,29 @@ export const surface = {
   page: color.white,
   /** Muted page / card background (the live home page) */
   muted: color.grayLight,
+  /** Mid-gray case-study bands */
+  gray: color.gray,
+  /** Blue case-study bands */
+  accent: color.accent,
   /** Dark bands and the footer */
   inverse: color.black,
 } as const;
+
+/**
+ * Section themes (CSS: `.mw-section[data-theme="…"]`) — the background plus the
+ * text / heading / link colors that read on it.
+ */
+export const sectionTheme = {
+  page:             { bg: surface.page,    text: color.black, heading: color.black, link: color.black },
+  muted:            { bg: surface.muted,   text: color.black, heading: color.black, link: color.black },
+  gray:             { bg: surface.gray,    text: color.black, heading: color.black, link: color.black },
+  accent:           { bg: surface.accent,  text: color.white, heading: color.gray,  link: color.gray },
+  inverse:          { bg: surface.inverse, text: color.white, heading: color.gray,  link: color.gray },
+  'inverse-strong': { bg: surface.inverse, text: color.white, heading: color.white, link: color.white },
+  'inverse-soft':   { bg: surface.inverse, text: color.gray,  heading: color.gray,  link: color.gray },
+} as const;
+
+export type SectionTheme = keyof typeof sectionTheme;
 
 export const text = {
   /** Default text */
@@ -196,6 +216,12 @@ export const layout = {
   measureWide: '69.7vw',
   /** Side inset of the two-column home page */
   insetPage: '11vw',
+  /** Case-study image widths (full column width on mobile) */
+  measureImage: '47vw',
+  measureImageWide: '70.5vw',
+  measureImageFull: 'calc(100vw - 2 * 3vw)',
+  measureImageGrid: '97vw',
+  measureImageBleed: '100vw',
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -300,6 +326,23 @@ export const animation = {
   duration: '0.4s',
   delay: '0s',
   easing: 'ease',
+} as const;
+
+/**
+ * Scroll-reveal motion (see components/Reveal). Used by the `rise`, `lines`
+ * and `mask` animations. CSS: `--mw-motion-reveal-*`.
+ */
+export const motion = {
+  reveal: {
+    duration: '0.7s',
+    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    /** `rise`: how far content travels */
+    distance: '16px',
+    /** Gap between siblings entering together, and between lines of a heading */
+    stagger: '70ms',
+    /** `mask`: images start this much larger and settle to 1 */
+    maskScale: 1.06,
+  },
 } as const;
 
 // ---------------------------------------------------------------------------

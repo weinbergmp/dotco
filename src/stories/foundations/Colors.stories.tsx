@@ -160,6 +160,8 @@ function ColorPalette() {
             ['color.black', '--mw-color-black', 'Primary text, heading text, primary button bg'],
             ['surface.page', '--mw-surface-page', 'Default page background (white)'],
             ['surface.muted', '--mw-surface-muted', 'Muted page background — the home page (gray-light)'],
+            ['surface.gray', '--mw-surface-gray', 'Mid-gray case-study bands; use .mw-section[data-theme="gray"]'],
+            ['surface.accent', '--mw-surface-accent', 'Blue case-study bands; use .mw-section[data-theme="accent"]'],
             ['surface.inverse', '--mw-surface-inverse', 'Dark bands + footer (black); use .mw-surface-inverse'],
             ['text.onInverse', '--mw-text-on-inverse', 'Text on inverse surfaces (white)'],
             ['text.mutedOnInverse', '--mw-text-muted-on-inverse', 'Secondary text on inverse surfaces (gray)'],

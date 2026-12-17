@@ -38,6 +38,14 @@ const navLinks = [
     <meta property="og:type" content="website" />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <!-- Enables scroll-reveal hidden states. If the reveal script never starts
+         (error, blocked), the class is removed after 4s so nothing stays hidden. -->
+    <script is:inline>
+      document.documentElement.classList.add('mw-js');
+      setTimeout(function () {
+        if (!window.__mwReveal) document.documentElement.classList.remove('mw-js');
+      }, 4000);
+    </script>
   </head>
 
   <body class={theme === 'gray' ? 'mw-surface-muted' : undefined}>

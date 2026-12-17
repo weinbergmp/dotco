@@ -5,6 +5,9 @@
    ------------------------------------------------------------------------- */
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Almarai:wght@400;700&display=swap');
 
+/* Scroll-reveal animations (components/Reveal) */
+@import './reveal.css';
+
 /* -------------------------------------------------------------------------
    CSS Custom Properties (design tokens as CSS variables)
    These parallel src/tokens/tokens.ts so both JS and pure-CSS consumers
@@ -23,6 +26,8 @@
      Components and pages should reach for these, not the raw palette. */
   --mw-surface-page:   var(--mw-color-white);
   --mw-surface-muted:  var(--mw-color-gray-light);   /* e.g. the home page */
+  --mw-surface-gray:   var(--mw-color-gray);         /* mid-gray case-study bands */
+  --mw-surface-accent: var(--mw-color-accent);       /* blue case-study bands */
   --mw-surface-inverse: var(--mw-color-black);       /* dark bands, footer */
   --mw-text:                   var(--mw-color-black);
   --mw-text-on-inverse:        var(--mw-color-white);
@@ -89,6 +94,12 @@
   --mw-measure-reading: 46.5vw;   /* body column of a case study  (669px @ 1440) */
   --mw-measure-wide:    69.7vw;   /* title / gallery-card column (1004px @ 1440) */
   --mw-inset-page:      11vw;     /* side inset of the two-column home page */
+  /* Case-study image widths (measured at 1440 and 1920) */
+  --mw-measure-image:        47vw;                                  /* in the column (677px @ 1440) */
+  --mw-measure-image-wide:   70.5vw;                                /* wider than the column (1015px) */
+  --mw-measure-image-full:   calc(100vw - 2 * var(--mw-page-padding)); /* page padding to page padding (1354px) */
+  --mw-measure-image-grid:   97vw;                                  /* multi-image rows (1397px) */
+  --mw-measure-image-bleed:  100vw;                                 /* edge to edge */
 
   /* --- Border radius --- */
   --mw-radius-pill: 9999px;
@@ -103,6 +114,13 @@
   /* --- Animation --- */
   --mw-duration: 0.4s;
   --mw-easing:   ease;
+
+  /* --- Motion: scroll reveal (see components/Reveal) --- */
+  --mw-motion-reveal-duration:   0.7s;
+  --mw-motion-reveal-easing:     cubic-bezier(0.22, 1, 0.36, 1);  /* ease-out, long tail */
+  --mw-motion-reveal-distance:   16px;    /* `rise`: how far content travels */
+  --mw-motion-reveal-stagger:    70ms;    /* gap between siblings / lines */
+  --mw-motion-reveal-mask-scale: 1.06;    /* `mask`: image starts this much larger */
 
   /* --- Links --- */
   --mw-link-underline-offset: 2px;
@@ -197,7 +215,7 @@ a:hover {
    site's body links). The bare `a` above stays the accent-colored link. */
 .mw-link,
 .mw-prose a {               /* `.mw-prose`: apply to rich-text containers */
-  color: inherit;
+  color: var(--mw-link-color, inherit);   /* `.mw-section` themes set --mw-link-color */
   text-decoration: underline;
   text-underline-offset: var(--mw-link-underline-offset);
 }
@@ -213,12 +231,92 @@ a:hover {
 }
 .mw-surface-inverse :is(h1, h2, h3, h4, h5, h6) { color: var(--mw-text-on-inverse); }
 
+/* --- Section themes ------------------------------------------------------
+   A full-bleed band of content with its own background, and the text,
+   heading and link colors that read on it. Usage:
+     <section class="mw-section mw-prose" data-theme="accent">…</section>
+   Themes (names match the live case-study palette):
+     page            white           — dark text
+     muted           gray-light      — dark text
+     gray            gray            — dark text
+     accent          blue            — white text, gray headings + links
+     inverse         black           — white text, gray headings + links
+     inverse-strong  black           — white text, white headings + links
+     inverse-soft    black           — gray text, gray headings + links        */
+.mw-section {
+  --mw-section-bg:      var(--mw-surface-page);
+  --mw-section-text:    var(--mw-text);
+  --mw-section-heading: var(--mw-text);
+  --mw-section-link:    var(--mw-text);
+  --mw-link-color:      var(--mw-section-link);
+  background-color: var(--mw-section-bg);
+  color: var(--mw-section-text);
+}
+.mw-section :is(h1, h2, h3, h4, h5, h6) { color: var(--mw-section-heading); }
+
+.mw-section[data-theme="muted"] { --mw-section-bg: var(--mw-surface-muted); }
+.mw-section[data-theme="gray"]  { --mw-section-bg: var(--mw-surface-gray); }
+.mw-section:is([data-theme="accent"], [data-theme="inverse"], [data-theme="inverse-strong"], [data-theme="inverse-soft"]) {
+  --mw-section-text:    var(--mw-text-on-inverse);
+  --mw-section-heading: var(--mw-text-muted-on-inverse);
+  --mw-section-link:    var(--mw-text-muted-on-inverse);
+}
+.mw-section[data-theme="accent"] { --mw-section-bg: var(--mw-surface-accent); }
+.mw-section:is([data-theme="inverse"], [data-theme="inverse-strong"], [data-theme="inverse-soft"]) {
+  --mw-section-bg: var(--mw-surface-inverse);
+}
+.mw-section[data-theme="inverse-strong"] {
+  --mw-section-heading: var(--mw-text-on-inverse);
+  --mw-section-link:    var(--mw-text-on-inverse);
+}
+.mw-section[data-theme="inverse-soft"] { --mw-section-text: var(--mw-text-muted-on-inverse); }
+
 /* --- Content measures (full width on mobile). Center with margin-inline: auto. --- */
 .mw-measure-reading { max-width: var(--mw-measure-reading); }
 .mw-measure-wide    { max-width: var(--mw-measure-wide); }
 @media (max-width: 767px) {
   .mw-measure-reading,
   .mw-measure-wide { max-width: none; }
+}
+
+/* --- Media (images that can break out of the reading column) ---------------
+   `.mw-media` + data-size="column" (default) | "wide" | "full" | "bleed".
+   The image centers on its container, so it grows symmetrically past a
+   narrower column. `.mw-media-grid` lays several side by side
+   (data-cols="2" | "5"). Everything is full column width on mobile.        */
+.mw-media {
+  --mw-media-width: var(--mw-measure-image);
+  display: block;
+  width: var(--mw-media-width);
+  max-width: none;
+  height: auto;
+  margin-inline: calc((100% - var(--mw-media-width)) / 2);
+}
+.mw-media[data-size="wide"]  { --mw-media-width: var(--mw-measure-image-wide); }
+.mw-media[data-size="full"]  { --mw-media-width: var(--mw-measure-image-full); }
+.mw-media[data-size="bleed"] { --mw-media-width: var(--mw-measure-image-bleed); }
+
+.mw-media-grid {
+  --mw-media-width: var(--mw-measure-image-full);
+  --mw-media-gap: var(--mw-space-6);
+  display: grid;
+  grid-template-columns: repeat(var(--mw-media-cols, 2), minmax(0, 1fr));
+  gap: var(--mw-media-gap);
+  width: var(--mw-media-width);
+  margin-inline: calc((100% - var(--mw-media-width)) / 2);
+}
+.mw-media-grid[data-cols="2"] { --mw-media-cols: 2; }
+.mw-media-grid[data-cols="5"] {
+  --mw-media-cols: 5;
+  --mw-media-width: var(--mw-measure-image-grid);
+  --mw-media-gap: 1.6vw;
+}
+.mw-media-grid .mw-media { width: 100%; margin-inline: 0; }
+
+@media (max-width: 767px) {
+  .mw-media,
+  .mw-media-grid { width: 100%; margin-inline: 0; }
+  .mw-media-grid { grid-template-columns: 1fr; --mw-media-gap: var(--mw-space-4); }
 }
 
 /* --- Focus visible --- */

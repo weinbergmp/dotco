@@ -1,13 +1,15 @@
 ---
 // Used as the <img> renderer for MDX case studies so that /images/... paths
 // resolve correctly under the site's `base` (GitHub Pages sub-path).
+// Extra attributes (e.g. data-reveal from the rehype-reveal plugin) pass through.
 interface Props {
   src: string;
   alt?: string;
+  [key: string]: unknown;
 }
-const { src, alt = '' } = Astro.props;
+const { src, alt = '', ...rest } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const resolved = src.startsWith('/') && !src.startsWith(base + '/') ? `${base}${src}` : src;
 ---
 
-<img src={resolved} alt={alt} loading="lazy" decoding="async" />
+<img class="mw-media" src={resolved} alt={alt} loading="lazy" decoding="async" {...rest} />

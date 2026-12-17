@@ -8,7 +8,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
  */
 
 const projects = (
-  <ul className="accordion-list">
+  <ul className="accordion-list mw-prose">
     <li>
       🧩{' '}
       <strong><a href={`${base}/work/flexible-components/`}>Flexible Components</a></strong>{' '}
@@ -39,7 +39,7 @@ const projects = (
 );
 
 const experience = (
-  <ul className="accordion-list">
+  <ul className="accordion-list mw-prose">
     <li>↘︎ Design Systems Lead @ Rakuten (2025- )</li>
     <li>↘︎ Sr. Product Designer, Design Systems @ Angi (2022-2025)</li>
     <li>↘︎ Sr. UX Designer, Design Systems @ 17seconds (2021-2022)</li>
@@ -80,11 +80,11 @@ const talks = [
 ];
 
 const speaking = (
-  <ul className="accordion-list">
+  <ul className="accordion-list mw-prose">
     {talks.map((t) => (
       <li key={t.href}>
         ↘︎{' '}
-        <a href={t.href} target="_blank" rel="noopener noreferrer">{t.title}</a>{' '}
+        <strong><a href={t.href} target="_blank" rel="noopener noreferrer">{t.title}</a></strong>{' '}
         ({t.meta})
       </li>
     ))}

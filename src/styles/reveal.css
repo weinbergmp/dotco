@@ -1,0 +1,75 @@
+/* M/W Design System — scroll reveal
+   ---------------------------------------------------------------------------
+   Contract: an element with `data-reveal="rise | lines | mask"` animates in
+   once, when the observer in components/Reveal/observe.ts adds
+   `data-revealed`. The <Reveal> component just renders that attribute.
+
+   Safety:
+   • Hidden states only apply under `html.mw-js` (set by a script in <head>),
+     so without JavaScript everything is simply visible.
+   • Everything lives inside `prefers-reduced-motion: no-preference`, so users
+     who ask for less motion never see a hidden or moving state.
+   • `transform`/`clip-path`/`opacity` only: no layout shift.
+
+   Timing (all from tokens):
+     delay = --mw-reveal-delay (per element, set by the `delay` prop)
+           + --mw-reveal-index × --mw-motion-reveal-stagger   (set by the observer
+             for elements that enter the viewport together)
+   ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    --_reveal-delay: calc(
+      var(--mw-reveal-delay, 0ms) +
+      var(--mw-reveal-index, 0) * var(--mw-motion-reveal-stagger)
+    );
+  }
+
+  /* ── rise: fade + move up ─────────────────────────────────────────────── */
+  [data-reveal="rise"] {
+    transition:
+      opacity   var(--mw-motion-reveal-duration) var(--mw-motion-reveal-easing) var(--_reveal-delay),
+      transform var(--mw-motion-reveal-duration) var(--mw-motion-reveal-easing) var(--_reveal-delay);
+  }
+  .mw-js [data-reveal="rise"]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(var(--mw-motion-reveal-distance));
+  }
+
+  /* ── mask: wipe down + settle from slightly zoomed (images) ───────────── */
+  [data-reveal="mask"] {
+    transition:
+      clip-path var(--mw-motion-reveal-duration) var(--mw-motion-reveal-easing) var(--_reveal-delay),
+      transform calc(var(--mw-motion-reveal-duration) * 1.4) var(--mw-motion-reveal-easing) var(--_reveal-delay);
+  }
+  .mw-js [data-reveal="mask"]:not([data-revealed]) {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(var(--mw-motion-reveal-mask-scale));
+  }
+  [data-reveal="mask"][data-revealed] {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* ── lines: words slide up out of a mask, line by line ────────────────────
+     The observer wraps each word in .mw-word > .mw-word-inner and numbers
+     each word's line in --mw-reveal-line. */
+  .mw-js [data-reveal="lines"]:not([data-reveal-split]) {
+    visibility: hidden;           /* until words are wrapped (avoids a flash) */
+  }
+  .mw-word {
+    display: inline-block;
+    vertical-align: top;
+    overflow: hidden;
+    /* room for descenders / tight heading line-heights without shifting layout */
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+  }
+  .mw-word-inner {
+    display: inline-block;
+    transition: transform var(--mw-motion-reveal-duration) var(--mw-motion-reveal-easing)
+      calc(var(--_reveal-delay) + var(--mw-reveal-line, 0) * var(--mw-motion-reveal-stagger));
+  }
+  .mw-js [data-reveal="lines"]:not([data-revealed]) .mw-word-inner {
+    transform: translateY(115%);
+  }
+}

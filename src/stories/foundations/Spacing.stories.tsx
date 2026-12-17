@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { space, layout, radius, animation, zIndex } from '../../tokens/tokens';
+import { space, layout, radius, animation, motion, zIndex } from '../../tokens/tokens';
 
 function SpacingScale() {
   const steps = Object.entries(space) as [string, string][];
@@ -120,6 +120,11 @@ function SpacingScale() {
           {[
             ['animation.duration', '--mw-duration', animation.duration],
             ['animation.easing', '--mw-easing', animation.easing],
+            ['motion.reveal.duration', '--mw-motion-reveal-duration', motion.reveal.duration],
+            ['motion.reveal.easing', '--mw-motion-reveal-easing', motion.reveal.easing],
+            ['motion.reveal.distance', '--mw-motion-reveal-distance', motion.reveal.distance],
+            ['motion.reveal.stagger', '--mw-motion-reveal-stagger', motion.reveal.stagger],
+            ['motion.reveal.maskScale', '--mw-motion-reveal-mask-scale', String(motion.reveal.maskScale)],
           ].map(([token, cssVar, val]) => (
             <tr key={token} style={{ borderBottom: '1px solid hsl(0,0%,93%)' }}>
               <td style={{ padding: '0.5rem 0.75rem', fontFamily: 'monospace', fontSize: '0.8rem', color: 'hsl(223,62%,39%)' }}>{token}</td>
