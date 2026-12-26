@@ -16,9 +16,9 @@ const faqItems = [
   },
   {
     id: 'q3',
-    title: 'Is this based on a Squarespace site?',
+    title: 'Does this match the live site?',
     content:
-      'Yes — all colors, typefaces, and visual decisions were reverse-engineered from mattweinberg.co. The Squarespace CSS and tweakJSON config were parsed to extract every meaningful design token.',
+      'Yes. These tokens and components are what mattweinberg.co is built from. Colors, type, and spacing live in TypeScript and CSS custom properties — not a reconstruction of an older site.',
     defaultOpen: true,
   },
   {
@@ -38,7 +38,7 @@ const meta: Meta<typeof Accordion> = {
     docs: {
       description: {
         component:
-          'Stack of independently-collapsible panels built on Base UI `Collapsible`. Each item animates open and closed using the `height` transition.',
+          'Exclusive accordion built on Base UI `Collapsible`. Opening a panel closes the others. Pass `multiple` to allow several open at once.',
       },
     },
   },
@@ -58,6 +58,7 @@ export const AllClosed: Story = {
 
 export const AllOpen: Story = {
   args: {
+    multiple: true,
     items: faqItems.map((i) => ({ ...i, defaultOpen: true })),
   },
 };

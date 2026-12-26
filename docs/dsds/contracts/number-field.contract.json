@@ -1,0 +1,45 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "number-field",
+  "component": "Number Field",
+  "description": "Numeric input with stepper buttons and optional drag-to-scrub on the label.",
+  "props": {
+    "properties": {
+      "label": {
+        "type": "string",
+        "description": "Visible field label. Dragging vertically on the label scrubs the value."
+      },
+      "value": {
+        "type": "number",
+        "description": "Controlled value."
+      },
+      "defaultValue": {
+        "type": "number",
+        "description": "Uncontrolled initial value."
+      },
+      "min": { "type": "number" },
+      "max": { "type": "number" },
+      "step": {
+        "type": "number",
+        "default": 1
+      },
+      "largeStep": {
+        "type": "number",
+        "description": "Step used with a modifier key or scrub gesture."
+      },
+      "disabled": {
+        "type": "boolean",
+        "default": false
+      },
+      "required": {
+        "type": "boolean",
+        "default": false
+      },
+      "name": { "type": "string" },
+      "id": { "type": "string" },
+      "className": { "type": "string" }
+    },
+    "additionalProperties": false
+  },
+  "states": ["hover", "focus", "disabled"]
+}

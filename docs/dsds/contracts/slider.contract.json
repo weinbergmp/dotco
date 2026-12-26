@@ -1,0 +1,47 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "slider",
+  "component": "Slider",
+  "description": "Chooses a numeric value, or a range, along a track.",
+  "props": {
+    "properties": {
+      "label": {
+        "type": "string",
+        "description": "Visible field label."
+      },
+      "value": {
+        "type": ["number", "array"],
+        "description": "Controlled value. A number for a single thumb; an array of numbers for a range."
+      },
+      "defaultValue": {
+        "type": ["number", "array"],
+        "description": "Uncontrolled initial value."
+      },
+      "min": {
+        "type": "number",
+        "default": 0
+      },
+      "max": {
+        "type": "number",
+        "default": 100
+      },
+      "step": {
+        "type": "number",
+        "default": 1
+      },
+      "showOutput": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show the current value next to the label."
+      },
+      "disabled": {
+        "type": "boolean",
+        "default": false
+      },
+      "name": { "type": "string" },
+      "className": { "type": "string" }
+    },
+    "additionalProperties": false
+  },
+  "states": ["dragging", "focus", "disabled"]
+}

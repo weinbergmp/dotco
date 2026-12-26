@@ -1,7 +1,7 @@
 /* M/W Design System — Global styles & CSS custom properties */
 
 /* -------------------------------------------------------------------------
-   Google Fonts — mirror the two typefaces used on mattweinberg.co
+   Google Fonts — Instrument Serif (headings) and Almarai (body / UI)
    ------------------------------------------------------------------------- */
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Almarai:wght@400;700&display=swap');
 
@@ -41,9 +41,7 @@
   --mw-font-weight-regular: 400;
   --mw-font-weight-bold:    700;
 
-  /* Fluid sizes — measured on mattweinberg.co at 390 / 1024 / 1440 / 1920px.
-     Squarespace computes these as `calc(1rem + N·vw)` clamped to a min/max;
-     the same formula is reproduced here. Values at each width:
+  /* Fluid sizes — clamp() at 390 / 1024 / 1440 / 1920px. Values at each width:
        h2       59.2 / 65.2 / 85.1 / 102.4 px
        h3       39.8 / 43.0 / 54.0 /  63.5 px
        h4       31.1 / 33.2 / 40.2 /  46.2 px

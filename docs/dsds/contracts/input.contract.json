@@ -1,0 +1,45 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "input",
+  "component": "Input",
+  "description": "Single-line text field with an optional label, description, and error.",
+  "props": {
+    "properties": {
+      "label": {
+        "type": "string",
+        "description": "Visible field label. Associated with the input via `htmlFor`."
+      },
+      "description": {
+        "type": "string",
+        "description": "Helper text shown under the input."
+      },
+      "error": {
+        "type": "string",
+        "description": "Static error message. Shown unconditionally when set."
+      },
+      "type": {
+        "type": "string",
+        "enum": ["text", "email", "password", "number", "tel", "url", "search"],
+        "default": "text",
+        "description": "Native input type."
+      },
+      "placeholder": {
+        "type": "string",
+        "description": "Placeholder shown when the field is empty. Not a substitute for a label."
+      },
+      "disabled": {
+        "type": "boolean",
+        "default": false
+      },
+      "required": {
+        "type": "boolean",
+        "default": false
+      },
+      "name": { "type": "string" },
+      "id": { "type": "string" },
+      "className": { "type": "string" }
+    },
+    "additionalProperties": true
+  },
+  "states": ["hover", "focus", "disabled", "error"]
+}

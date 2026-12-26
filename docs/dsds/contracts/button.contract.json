@@ -1,0 +1,44 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "button",
+  "component": "Button",
+  "description": "Triggers an in-place action, or navigates when rendered as a link.",
+  "props": {
+    "properties": {
+      "variant": {
+        "type": "string",
+        "enum": ["primary", "secondary", "tertiary"],
+        "default": "primary",
+        "description": "Visual emphasis. Primary is a filled pill, secondary an outline pill, tertiary an underline ghost."
+      },
+      "size": {
+        "type": "string",
+        "enum": ["sm", "md", "lg"],
+        "default": "md",
+        "description": "Size preset. Medium matches the live-site CTA."
+      },
+      "disabled": {
+        "type": "boolean",
+        "default": false,
+        "description": "Dimmed and non-interactive."
+      },
+      "nativeButton": {
+        "type": "boolean",
+        "description": "Set false when `render` is not a native button. Defaults to true unless `render` is passed."
+      },
+      "className": {
+        "type": "string",
+        "description": "Optional class merged onto the root."
+      }
+    },
+    "additionalProperties": true
+  },
+  "slots": [
+    {
+      "name": "children",
+      "description": "Visible label. Write it as the action the button performs.",
+      "a11y": { "nameFrom": "contents", "required": true }
+    }
+  ],
+  "states": ["hover", "focus", "disabled"]
+}

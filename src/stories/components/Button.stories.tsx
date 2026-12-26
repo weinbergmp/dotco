@@ -34,7 +34,7 @@ const meta: Meta<typeof Button> = {
     docs: {
       description: {
         component:
-          'Three variants mirroring the site\u2019s button system: **primary** (solid pill), **secondary** (outline pill), and **tertiary** (ghost underline). All use the Almarai font.',
+          'Three variants for mattweinberg.co: **primary** (solid pill), **secondary** (outline pill), and **tertiary** (ghost underline). All use the Almarai font.',
       },
     },
   },

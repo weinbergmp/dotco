@@ -61,7 +61,7 @@ export function App() {
           M/W
         </h1>
         <p style={{ fontSize: 'var(--mw-font-size-lg)', color: 'var(--mw-color-black)', opacity: 0.6 }}>
-          Design system built on Base UI — styled from mattweinberg.co
+          Design system built on Base UI — the visual language of mattweinberg.co
         </p>
         <hr style={{ margin: '2rem 0', borderColor: 'var(--mw-color-gray-light)', borderStyle: 'solid' }} />
       </header>
@@ -208,8 +208,8 @@ export function App() {
             },
             {
               id: '3',
-              title: 'Is this based on a Squarespace site?',
-              content: 'Yes — all colors, typefaces, and visual decisions were reverse-engineered from mattweinberg.co.',
+              title: 'Does this match the live site?',
+              content: 'Yes. These tokens and components are what mattweinberg.co is built from.',
               defaultOpen: true,
             },
           ]}

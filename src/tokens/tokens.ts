@@ -1,8 +1,8 @@
 /**
  * M/W Design System — Design Tokens
  *
- * Sourced from mattweinberg.co (Squarespace site).
- * All values mirror what lives in the site's CSS custom properties and tweakJSON.
+ * Source of truth for mattweinberg.co. Values are mirrored as CSS custom
+ * properties in `src/styles/global.css`.
  */
 
 // ---------------------------------------------------------------------------
@@ -15,25 +15,25 @@ export const color = {
 
   /**
    * Light gray — used for section backgrounds, card fills, accordion backgrounds.
-   * Squarespace: --lightAccent-hsl (0, 0%, 87.06%)
+   * CSS: `--mw-color-gray-light`
    */
   grayLight: 'hsl(0, 0%, 87%)',
 
   /**
    * Medium gray — borders, dividers, disabled states.
-   * Squarespace: --accent-hsl (0, 0%, 74.9%)
+   * CSS: `--mw-color-gray`
    */
   gray: 'hsl(0, 0%, 75%)',
 
   /**
    * Near-black — primary text color.
-   * Squarespace: --black-hsl (0, 1.54%, 12.75%)
+   * CSS: `--mw-color-black`
    */
   black: 'hsl(0, 2%, 13%)',
 
   /**
    * Deep indigo-blue — links, focus rings, primary CTA, dark accent.
-   * Squarespace: --darkAccent-hsl (223.41, 62.44%, 38.63%)
+   * CSS: `--mw-color-accent`
    */
   accent: 'hsl(223, 62%, 39%)',
 
@@ -100,13 +100,13 @@ export const divider = {
 export const font = {
   /**
    * Display / heading typeface.
-   * Squarespace: --heading-font-font-family
+   * CSS: `--mw-font-heading`
    */
   heading: '"Instrument Serif", Georgia, serif',
 
   /**
    * Body / UI typeface (all prose, labels, buttons, meta).
-   * Squarespace: --body-font-font-family / --meta-font-font-family / --primary-button-font-font-family
+   * CSS: `--mw-font-body`
    */
   body: '"Almarai", Arial, sans-serif',
 } as const;
@@ -119,11 +119,9 @@ export const fontWeight = {
 /**
  * Font-size scale.
  *
- * h2/h3/h4, eyebrow and sm are FLUID: Squarespace computes them as
- * `calc(1rem + N·vw)` clamped to a min/max, measured at 390/1024/1440/1920px.
- * The same `clamp()` expressions are used here and in global.css, so the
- * rendered size matches the live site at every width. In Figma these are
- * represented as the Typography collection's four modes (see `fontSizeAt`).
+ * h2/h3/h4, eyebrow and sm are fluid `clamp()` expressions, measured at
+ * 390 / 1024 / 1440 / 1920px so they match the site at every width. In Figma
+ * these are the Typography collection's four modes (see `fontSizeAt`).
  */
 export const fontSize = {
   /** h1 — hero display (fixed; not used on the live site) */
@@ -136,7 +134,7 @@ export const fontSize = {
   h4: 'clamp(1.945rem, 1rem + 1.68vw, 2.89rem)',
   /** Eyebrow (italic body-font label) — 20.3 / 20.9 / 22.9 / 24.6px */
   eyebrow: 'clamp(1.27rem, 1rem + 0.48vw, 1.54rem)',
-  /** Large body copy (.sqsrte-large) */
+  /** Large body copy */
   lg: '1.4rem',
   /** Standard body / meta */
   md: '1rem',
@@ -203,7 +201,7 @@ export const space = {
 
 /**
  * Page-level layout.
- * Squarespace tweakJSON: maxPageWidth, pagePadding.
+ * CSS: `--mw-max-width`, `--mw-page-padding`.
  */
 export const layout = {
   maxWidth: '1800px',
@@ -263,7 +261,7 @@ export const border = {
 // ---------------------------------------------------------------------------
 
 /**
- * Squarespace button configuration:
+ * Button variants:
  *   Primary   → solid fill, pill shape
  *   Secondary → outline, pill shape
  *   Tertiary  → outline/underline style

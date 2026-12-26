@@ -1,0 +1,27 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "radio-item",
+  "component": "Radio Item",
+  "description": "One option inside a Radio Group.",
+  "props": {
+    "properties": {
+      "value": {
+        "type": "string",
+        "description": "Value submitted when this item is selected."
+      },
+      "label": {
+        "type": "string",
+        "description": "Visible label. Clicking it selects the item."
+      },
+      "disabled": {
+        "type": "boolean",
+        "default": false
+      },
+      "id": { "type": "string" },
+      "className": { "type": "string" }
+    },
+    "required": ["value"],
+    "additionalProperties": false
+  },
+  "states": ["checked", "hover", "focus", "disabled"]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "checkbox",
+  "component": "Checkbox",
+  "description": "Binary or indeterminate choice with a visible label.",
+  "props": {
+    "properties": {
+      "label": {
+        "type": "string",
+        "description": "Visible label. Clicking it toggles the checkbox."
+      },
+      "checked": {
+        "type": "boolean",
+        "description": "Controlled checked state."
+      },
+      "defaultChecked": {
+        "type": "boolean",
+        "default": false,
+        "description": "Uncontrolled initial checked state."
+      },
+      "indeterminate": {
+        "type": "boolean",
+        "default": false,
+        "description": "Mixed state for parent checkboxes."
+      },
+      "disabled": {
+        "type": "boolean",
+        "default": false
+      },
+      "required": {
+        "type": "boolean",
+        "default": false
+      },
+      "name": { "type": "string" },
+      "value": { "type": "string" },
+      "id": { "type": "string" },
+      "className": { "type": "string" }
+    },
+    "additionalProperties": false
+  },
+  "states": ["checked", "indeterminate", "hover", "focus", "disabled"]
+}

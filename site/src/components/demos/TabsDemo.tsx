@@ -10,9 +10,8 @@ export function TabsDemo() {
           label: 'Overview',
           content: (
             <p style={{ fontFamily: 'var(--mw-font-body)', fontSize: 'var(--mw-font-size-md)', lineHeight: 'var(--mw-line-height-body)', opacity: 0.75 }}>
-              The M/W Design System is a component library built from the visual language
-              of mattweinberg.co — Instrument Serif headings, Almarai body type, and an
-              indigo-blue accent palette.
+              The M/W Design System is the component library for mattweinberg.co —
+              Instrument Serif headings, Almarai body type, and an indigo-blue accent palette.
             </p>
           ),
         },

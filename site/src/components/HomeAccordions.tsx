@@ -29,6 +29,11 @@ const projects = (
       <strong><a href={`${base}/work/17seconds-brand-refresh/`}>Brand Refresh + Merge</a></strong>{' '}
       (<em>17seconds, 2022</em>)
     </li>
+    <li>
+      🧱{' '}
+      <strong><a href={`${base}/design-system/`}>M/W Design System</a></strong>{' '}
+      (<em>this site</em>)
+    </li>
     <li className="accordion-list-more">
       More work:{' '}
       <strong><a href={`${base}/design-systems/`}>Design Systems</a></strong>

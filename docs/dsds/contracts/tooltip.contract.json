@@ -1,0 +1,35 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "tooltip",
+  "component": "Tooltip",
+  "description": "Short clarifying text shown on hover or focus.",
+  "props": {
+    "properties": {
+      "side": {
+        "type": "string",
+        "enum": ["top", "bottom", "left", "right"],
+        "default": "top",
+        "description": "Preferred placement relative to the trigger."
+      },
+      "delay": {
+        "type": "number",
+        "default": 400,
+        "description": "Hover/focus delay in milliseconds before the tooltip opens."
+      }
+    },
+    "additionalProperties": false
+  },
+  "slots": [
+    {
+      "name": "children",
+      "description": "Trigger element. Must be a single React element, typically a Button.",
+      "a11y": { "required": true }
+    },
+    {
+      "name": "content",
+      "description": "Tooltip body. Keep it to a short phrase.",
+      "a11y": { "required": true }
+    }
+  ],
+  "states": ["open"]
+}
