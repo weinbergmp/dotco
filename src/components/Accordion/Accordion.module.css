@@ -1,6 +1,6 @@
 /* M/W Design System — Accordion (via Collapsible)
-   Matches the live accordion on mattweinberg.co: regular-weight dark trigger,
-   20%-black hairlines, 14px / 1px chevron, small-text panels. */
+   Matches the live homepage accordion: exclusive panels, regular-weight dark
+   trigger, 20%-black hairlines, 14px / 1px chevron, small-text panels. */
 
 .root {
   border-top: var(--mw-border-width) solid var(--mw-accordion-divider-color);

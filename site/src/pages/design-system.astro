@@ -63,8 +63,7 @@ const components = [
     <div class="ds-page-header-inner">
       <h1 class="ds-page-title">M/W Design System</h1>
       <p class="ds-page-subtitle">
-        Tokens, type scale, and 12 interactive components. Figma-to-code,
-        built on Base UI + CSS Modules.
+        Tokens, type scale, and 12 interactive components; the building blocks used to assemble this very website. Based on Figma and component contracts, built on Base UI + CSS Modules.
       </p>
       <div class="ds-page-links">
         <a href="https://github.com/weinbergmp/dotco" target="_blank" rel="noopener noreferrer">
@@ -270,7 +269,7 @@ const components = [
           Built on Base UI's Select with a custom-styled portal popup.
         </p>
         <div class="component-demo">
-          <SelectDemo client:load />
+          <SelectDemo client:only="react" />
         </div>
         <hr class="ds-section-divider" />
       </section>
@@ -279,8 +278,8 @@ const components = [
       <section id="accordion" class="ds-section" aria-labelledby="accordion-heading">
         <h2 id="accordion-heading" class="ds-section-title">Accordion</h2>
         <p class="ds-section-desc">
-          Stack of independent collapsible panels. Each panel animates open and closed.
-          Multiple panels can be open simultaneously.
+          Exclusive collapsible panels — opening one closes the others.
+          Each panel animates open and closed.
         </p>
         <div class="component-demo" style="background: white;">
           <AccordionDemo client:load />

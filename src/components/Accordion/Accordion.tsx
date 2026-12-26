@@ -16,17 +16,38 @@ export interface AccordionItem {
 export interface AccordionProps {
   items: AccordionItem[];
   className?: string;
+  /** When true, panels open independently. Default is exclusive (one open at a time). */
+  multiple?: boolean;
 }
 
 // ---------------------------------------------------------------------------
-// Accordion — a stack of independent Collapsible panels
+// Accordion — exclusive by default; pass multiple to allow several open
 // ---------------------------------------------------------------------------
 
-export function Accordion({ items, className }: AccordionProps) {
+export function Accordion({ items, className, multiple = false }: AccordionProps) {
+  const defaultOpenIds = items.filter((item) => item.defaultOpen).map((item) => item.id);
+  const [openIds, setOpenIds] = React.useState<string[]>(() =>
+    multiple ? defaultOpenIds : defaultOpenIds.slice(0, 1),
+  );
+
   return (
     <div className={[styles.root, className].filter(Boolean).join(' ')}>
       {items.map((item) => (
-        <AccordionItem key={item.id} item={item} />
+        <AccordionItem
+          key={item.id}
+          item={item}
+          open={openIds.includes(item.id)}
+          onOpenChange={(nextOpen) => {
+            setOpenIds((current) => {
+              if (multiple) {
+                return nextOpen
+                  ? [...current, item.id]
+                  : current.filter((id) => id !== item.id);
+              }
+              return nextOpen ? [item.id] : [];
+            });
+          }}
+        />
       ))}
     </div>
   );
@@ -34,9 +55,17 @@ export function Accordion({ items, className }: AccordionProps) {
 
 Accordion.displayName = 'Accordion';
 
-function AccordionItem({ item }: { item: AccordionItem }) {
+function AccordionItem({
+  item,
+  open,
+  onOpenChange,
+}: {
+  item: AccordionItem;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   return (
-    <Collapsible.Root defaultOpen={item.defaultOpen} className={styles.item}>
+    <Collapsible.Root open={open} onOpenChange={onOpenChange} className={styles.item}>
       <Collapsible.Trigger className={styles.trigger}>
         {item.title}
         <span className={styles.triggerIcon} aria-hidden>

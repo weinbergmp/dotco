@@ -103,9 +103,8 @@ function ColorPalette() {
           maxWidth: '520px',
         }}
       >
-        All colors are sourced directly from mattweinberg.co. The palette is minimal by
-        design — a near-black primary, a deep indigo accent for interactive elements, and
-        a neutral gray scale.
+        The palette for mattweinberg.co. It is minimal by design — a near-black primary,
+        a deep indigo accent for interactive elements, and a neutral gray scale.
       </p>
 
       <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginBottom: '3rem' }}>
@@ -199,7 +198,7 @@ const meta: Meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: 'The M/W color palette — reverse-engineered from mattweinberg.co.',
+        component: 'The M/W color palette — the colors used on mattweinberg.co.',
       },
     },
   },

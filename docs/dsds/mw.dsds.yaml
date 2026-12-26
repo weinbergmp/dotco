@@ -8,8 +8,8 @@ entries:
     id: mw-design-system
     name: M/W Design System
     description: >-
-      The design system behind mattweinberg.co — Base UI primitives styled from
-      tokens extracted from the live site.
+      The design system behind mattweinberg.co — Base UI primitives styled with
+      shared tokens.
     metadata:
       status: {status: stable}
       organization: Matt Weinberg
@@ -699,7 +699,7 @@ entries:
   - kind: component
     id: accordion
     name: Accordion
-    description: Stack of independently collapsible panels.
+    description: Exclusive accordion. Opening a panel closes the others.
     metadata:
       tags: [disclosure]
       status: {status: stable}
@@ -710,10 +710,10 @@ entries:
         items:
           - level: should
             statement: >-
-              Use for a list of sections the person may open in any combination,
+              Use for a list of sections where only one should be open at a time,
               like the home page Select Projects / Work Experience / Speaking list.
           - level: should-not
-            statement: Do not use when only one panel should be open at a time — this accordion is not exclusive.
+            statement: Do not assume panels stay open independently — pass multiple if several should stay open.
       - kind: guidelines
         for: all
         items:
@@ -757,7 +757,7 @@ entries:
       - traitType: state
         kind: boolean
         id: open
-        description: A panel is expanded. Each item owns this independently.
+        description: A panel is expanded. Exclusive by default; only one open unless multiple is set.
 
   - kind: component
     id: dialog

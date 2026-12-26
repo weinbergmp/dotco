@@ -2,14 +2,18 @@
   "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
   "contractId": "accordion",
   "component": "Accordion",
-  "description": "Stack of independently collapsible panels.",
+  "description": "Exclusive accordion. Opening a panel closes the others unless `multiple` is true.",
   "props": {
     "properties": {
       "items": {
         "type": "array",
-        "description": "Panels to render. Each item is `{ id, title, content, defaultOpen? }`. Ids must be unique. Multiple panels may be open at once."
+        "description": "Panels to render. Each item is `{ id, title, content, defaultOpen? }`. Ids must be unique. In exclusive mode only the first `defaultOpen` panel starts open."
       },
-      "className": { "type": "string" }
+      "className": { "type": "string" },
+      "multiple": {
+        "type": "boolean",
+        "description": "When true, panels open independently. Default false (one open at a time)."
+      }
     },
     "required": ["items"],
     "additionalProperties": false
