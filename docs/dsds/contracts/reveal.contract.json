@@ -1,0 +1,29 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "reveal",
+  "component": "Reveal",
+  "description": "Plays a one-time animation the first time the element scrolls into view.",
+  "props": {
+    "properties": {
+      "animation": {
+        "type": "string",
+        "enum": ["rise", "lines", "mask", "none"],
+        "default": "rise",
+        "description": "Preset. `rise` for text and lists, `lines` for headings, `mask` for images, `none` to skip."
+      },
+      "delay": {
+        "type": "number",
+        "description": "Extra delay in milliseconds, added to any automatic stagger."
+      }
+    },
+    "additionalProperties": true
+  },
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content to reveal. For `lines`, pass plain text.",
+      "a11y": { "required": true }
+    }
+  ],
+  "states": ["pending", "revealed"]
+}

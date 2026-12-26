@@ -1,0 +1,1380 @@
+schemaVersion: "0.25.1"
+$schema: https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml
+
+name: M/W Design System
+
+entries:
+  - kind: system
+    id: mw-design-system
+    name: M/W Design System
+    description: >-
+      The design system behind mattweinberg.co — Base UI primitives styled from
+      tokens extracted from the live site.
+    metadata:
+      status: {status: stable}
+      organization: Matt Weinberg
+      url: https://github.com/weinbergmp/dotco
+      version: 1.0.0
+      platforms: [react]
+      license: MIT
+      sourceRoot: ../../src
+    sections:
+      - kind: guidelines
+        for: all
+        title: Architecture
+        items:
+          - level: must
+            statement: >-
+              Every visual value is a token (`--mw-*` in CSS, or the matching
+              export from `src/tokens/tokens.ts`). Do not hardcode colors,
+              type sizes, radii, or durations in components.
+            checks:
+              - kind: manual
+          - level: must
+            statement: >-
+              Import `src/styles/global.css` once at the app root. Components
+              assume those custom properties exist.
+            checks:
+              - kind: manual
+          - level: must
+            statement: >-
+              Use the React component from this system. Accessibility, keyboard
+              behavior, and ARIA come from Base UI — do not rebuild the control
+              from a div and a click handler.
+            checks:
+              - kind: manual
+          - level: should
+            refs:
+              - to: shared-a11y#native-semantics-first
+                rel: same-as
+          - level: should
+            statement: >-
+              Prefer semantic tokens (`surface.*`, `text.*`) over primitives
+              (`color.*`) in product UI. Primitives are for defining semantics.
+      - kind: guidelines
+        for: agent
+        title: Agent notes
+        items:
+          - level: must
+            statement: >-
+              Import components from `mw-design-system` (or the `@ds/components/*`
+              alias in this repo). Do not invent variant names, sizes, or props
+              that are not in the component's contract.
+            checks:
+              - kind: manual
+          - level: must
+            statement: >-
+              When a prop is not in the contract, it is not part of the public
+              API. Event handlers exist in TypeScript but are omitted from
+              Design System Contracts v0.1 (no function type). Read `source` for those.
+            checks:
+              - kind: manual
+          - level: must-not
+            statement: >-
+              Do not copy hex, hsl, or pixel values out of Storybook screenshots.
+              Read `src/tokens/tokens.ts` or `src/styles/global.css`.
+            checks:
+              - kind: manual
+    refs:
+      - href: https://github.com/weinbergmp/dotco
+        rel: source
+      - href: https://www.figma.com/design/6DfjO97AMa9gDVUp3QOw8l/MPW-Design-System
+        rel: design
+      - href: https://base-ui.com
+        rel: relates-to
+        role: Headless primitive library
+
+
+  # ---------------------------------------------------------------------------
+  # Tokens
+  # ---------------------------------------------------------------------------
+
+  - kind: token
+    id: color.white
+    name: White
+    description: Pure white. Default page background and text on inverse fills.
+    metadata: {status: {status: stable}, group: color}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: color
+
+  - kind: token
+    id: color.gray-light
+    name: Gray Light
+    description: Light gray for muted surfaces, accordion fills, and card backgrounds.
+    metadata: {status: {status: stable}, group: color}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: color
+
+  - kind: token
+    id: color.gray
+    name: Gray
+    description: Mid gray for borders, disabled chrome, and muted text on inverse.
+    metadata: {status: {status: stable}, group: color}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: color
+
+  - kind: token
+    id: color.black
+    name: Black
+    description: Near-black. Default text, primary button fill, and inverse surfaces.
+    metadata: {status: {status: stable}, group: color}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: color
+
+  - kind: token
+    id: color.accent
+    name: Accent
+    description: Deep indigo for links, focus rings, primary hover, and accent bands.
+    metadata: {status: {status: stable}, group: color}
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: should
+            statement: Use for focus and hover emphasis, not as the default body text color.
+    source: {href: ./tokens.dtcg.json}
+    tokenType: color
+
+  - kind: token
+    id: color.accent-foreground
+    name: Accent Foreground
+    description: Text color on accent fills.
+    metadata: {status: {status: stable}, group: color}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: color
+
+  - kind: token
+    id: surface.page
+    name: Surface Page
+    description: Default page background. Alias of color.white.
+    metadata: {status: {status: stable}, group: surface}
+    uses:
+      - to: color.white
+    source: {href: ./tokens.dtcg.json}
+    tokenType: color
+
+  - kind: token
+    id: surface.muted
+    name: Surface Muted
+    description: Muted page and card background (the live home page). Alias of color.gray-light.
+    metadata: {status: {status: stable}, group: surface}
+    uses:
+      - to: color.gray-light
+    source: {href: ./tokens.dtcg.json}
+    tokenType: color
+
+  - kind: token
+    id: surface.inverse
+    name: Surface Inverse
+    description: Dark bands and the footer. Alias of color.black.
+    metadata: {status: {status: stable}, group: surface}
+    uses:
+      - to: color.black
+    source: {href: ./tokens.dtcg.json}
+    tokenType: color
+
+  - kind: token
+    id: text.default
+    name: Text Default
+    description: Default body and UI text. Alias of color.black.
+    metadata: {status: {status: stable}, group: text}
+    uses:
+      - to: color.black
+    source: {href: ./tokens.dtcg.json}
+    tokenType: color
+
+  - kind: token
+    id: font.heading
+    name: Heading Font
+    description: Display and heading typeface — Instrument Serif.
+    metadata: {status: {status: stable}, group: typography}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: fontFamily
+
+  - kind: token
+    id: font.body
+    name: Body Font
+    description: Body, labels, buttons, and meta — Almarai.
+    metadata: {status: {status: stable}, group: typography}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: fontFamily
+
+  - kind: token
+    id: radius.pill
+    name: Radius Pill
+    description: Fully rounded corners. Primary and secondary buttons.
+    metadata: {status: {status: stable}, group: radius}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: dimension
+
+  - kind: token
+    id: radius.md
+    name: Radius Medium
+    description: Subtle rounding for inputs, cards, and thumbs.
+    metadata: {status: {status: stable}, group: radius}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: dimension
+
+  - kind: token
+    id: space.4
+    name: Space 4
+    description: 16px. Four steps on the 4px scale — default component padding and gap.
+    metadata: {status: {status: stable}, group: space}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: spacing
+
+  - kind: token
+    id: motion.duration
+    name: Motion Duration
+    description: Default UI transition duration (0.4s).
+    metadata: {status: {status: stable}, group: motion}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: duration
+
+  - kind: token
+    id: motion.reveal-duration
+    name: Reveal Duration
+    description: Scroll-reveal animation duration (0.7s). Used by Reveal.
+    metadata: {status: {status: stable}, group: motion}
+    source: {href: ./tokens.dtcg.json}
+    tokenType: duration
+
+  - kind: theme
+    id: light
+    name: Light
+    description: The only shipped theme. Standard luminance for well-lit surfaces.
+    metadata:
+      status: {status: stable}
+    source:
+      href: ./tokens.dtcg.json
+      note: Dark mode is planned (a second mode on the Color collection) but not built.
+    colorScheme: light
+
+  # ---------------------------------------------------------------------------
+  # Components
+  # ---------------------------------------------------------------------------
+
+  - kind: component
+    id: button
+    name: Button
+    description: Triggers an in-place action, or navigates when rendered as a link.
+    metadata:
+      tags: [actions]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use for an action that happens in place, like submitting a form or opening a dialog.
+          - level: should
+            statement: >-
+              For navigation, keep using Button and pass `render={<a href="…" />}`.
+              Link semantics stay on the `<a>`; do not add `role="button"`.
+      - kind: guidelines
+        for: all
+        title: How to use
+        items:
+          - level: must
+            statement: Label the button with the action it performs, like "Let's Chat." or "Send message".
+            checks:
+              - kind: manual
+            refs:
+              - to: shared-a11y#label-in-name
+                rel: same-as
+          - level: must
+            refs:
+              - to: shared-a11y#focus-visible
+                rel: same-as
+          - level: must
+            refs:
+              - to: shared-a11y#keyboard-operable
+                rel: same-as
+          - level: should
+            statement: Keep to one primary button per surface.
+          - level: should
+            statement: Primary is the filled pill, secondary the outline pill, tertiary the underline ghost.
+      - kind: guidelines
+        for: agent
+        items:
+          - level: must-not
+            statement: >-
+              Do not build a button from a `div` or `<a>` with an onClick handler.
+            checks:
+              - kind: manual
+          - level: must-not
+            statement: >-
+              Do not add a `danger` or `ghost` variant. The only variants are
+              primary, secondary, and tertiary.
+            checks:
+              - kind: manual
+    uses:
+      - to: color.black
+      - to: color.white
+      - to: color.accent
+      - to: radius.pill
+      - to: font.body
+    refs:
+      - href: ../../src/stories/components/Button.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Button/Button.tsx
+      - href: ../../src/components/Button/Button.module.css
+    imports:
+      - platform: react
+        code: "import { Button } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/button.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: variant
+        kind: enum
+        id: variant
+        description: Visual emphasis.
+        values:
+          - id: primary
+            description: Filled near-black pill. The main action. Hovers to accent.
+          - id: secondary
+            description: Outline pill. Secondary action beside a primary.
+          - id: tertiary
+            description: Underline ghost. Inline, low emphasis.
+      - traitType: variant
+        kind: enum
+        id: size
+        description: Size preset. Medium matches the live-site CTA.
+        values:
+          - id: sm
+            description: Compact.
+          - id: md
+            description: Default. Matches "Let's Chat." on the home page.
+          - id: lg
+            description: Larger hit target.
+      - traitType: state
+        kind: boolean
+        id: disabled
+        description: Dimmed and non-interactive.
+      - traitType: state
+        kind: boolean
+        id: hover
+        description: Primary fills accent; secondary inverts to filled black.
+      - traitType: state
+        kind: boolean
+        id: focus
+        description: Accent focus ring.
+
+  - kind: component
+    id: input
+    name: Input
+    description: Single-line text field with an optional label, description, and error.
+    metadata:
+      tags: [forms]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use for a single line of text. Use Number Field when the value is numeric and steppers help.
+          - level: should-not
+            statement: Do not use placeholder text as the only label.
+      - kind: guidelines
+        for: all
+        title: How to use
+        items:
+          - level: must
+            statement: Pair every input with a visible label.
+            checks:
+              - kind: manual
+            refs:
+              - to: shared-a11y#label-in-name
+                rel: same-as
+          - level: must
+            statement: >-
+              Name the field and describe what to fix in the `error` string, not only by color.
+            checks:
+              - kind: manual
+            refs:
+              - to: shared-a11y#error-identification
+                rel: same-as
+    uses:
+      - to: radius.md
+      - to: color.gray
+      - to: color.accent
+      - to: font.body
+    alternatives:
+      - to: number-field
+    refs:
+      - href: ../../src/stories/components/Input.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Input/Input.tsx
+      - href: ../../src/components/Input/Input.module.css
+    imports:
+      - platform: react
+        code: "import { Input } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/input.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: variant
+        kind: enum
+        id: type
+        description: Native input type.
+        values:
+          - id: text
+            description: Default.
+          - id: email
+            description: Email address.
+          - id: password
+            description: Obscured input.
+          - id: number
+            description: Numeric keyboard. Prefer Number Field if steppers are useful.
+          - id: tel
+            description: Telephone.
+          - id: url
+            description: URL.
+          - id: search
+            description: Search.
+      - traitType: state
+        kind: boolean
+        id: disabled
+        description: Non-interactive.
+      - traitType: state
+        kind: boolean
+        id: error
+        description: Error message is set; announced with role=alert.
+      - traitType: state
+        kind: boolean
+        id: focus
+        description: Accent focus ring.
+
+  - kind: component
+    id: checkbox
+    name: Checkbox
+    description: Binary or indeterminate choice with a visible label.
+    metadata:
+      tags: [forms]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use for one or more options that can be on at the same time.
+          - level: should-not
+            statement: Do not use for an immediate on/off setting — that is Switch.
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: Give every checkbox a visible label. The label toggles the control.
+            checks:
+              - kind: manual
+          - level: must
+            refs:
+              - to: shared-a11y#keyboard-operable
+                rel: same-as
+    uses:
+      - to: color.black
+      - to: color.accent
+      - to: font.body
+    alternatives:
+      - to: switch
+      - to: radio-item
+    refs:
+      - href: ../../src/stories/components/Checkbox.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Checkbox/Checkbox.tsx
+      - href: ../../src/components/Checkbox/Checkbox.module.css
+    imports:
+      - platform: react
+        code: "import { Checkbox } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/checkbox.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: state
+        kind: boolean
+        id: checked
+        description: On.
+      - traitType: state
+        kind: boolean
+        id: indeterminate
+        description: Mixed state for a parent that reflects children.
+      - traitType: state
+        kind: boolean
+        id: disabled
+        description: Non-interactive.
+    combos:
+      - subject: indeterminate
+        level: should-not
+        items: [checked]
+        note: Treat indeterminate as its own state. Do not also force checked.
+
+  - kind: component
+    id: radio-group
+    name: Radio Group
+    description: Exclusive choice group. Owns selection state for its Radio Items.
+    metadata:
+      tags: [forms]
+      status: {status: stable}
+      group: component.radio
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use when the person must pick exactly one option from a short list.
+          - level: should
+            statement: Prefer Select when the list is long or the options are easier to scan in a menu.
+      - kind: guidelines
+        for: agent
+        items:
+          - level: must
+            statement: Render Radio Item components as children. Do not pass options as a prop — that API is Select.
+            checks:
+              - kind: manual
+      - kind: definitions
+        for: all
+        context: anatomy
+        items:
+          - id: item
+            term: Radio Item
+            definition: One option. Only used inside Radio Group.
+            uses:
+              - to: radio-item
+    uses:
+      - to: radio-item
+      - to: font.body
+    alternatives:
+      - to: select
+      - to: checkbox
+    refs:
+      - href: ../../src/stories/components/Radio.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Radio/Radio.tsx
+      - href: ../../src/components/Radio/Radio.module.css
+    imports:
+      - platform: react
+        code: "import { RadioGroup, RadioItem } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/radio-group.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: variant
+        kind: enum
+        id: orientation
+        description: Layout of the items.
+        values:
+          - id: vertical
+            description: Default stacked list.
+          - id: horizontal
+            description: Row. Use for two or three short labels.
+      - traitType: state
+        kind: boolean
+        id: disabled
+        description: Disables every item in the group.
+
+  - kind: component
+    id: radio-item
+    name: Radio Item
+    description: One option inside a Radio Group.
+    metadata:
+      tags: [forms]
+      status: {status: stable}
+      group: component.radio
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: must
+            statement: >-
+              `value` is required and must be unique within the group.
+            checks:
+              - kind: manual
+          - level: must-not
+            statement: Do not use a Radio Item outside a Radio Group. The group owns selection and keyboard movement.
+            checks:
+              - kind: manual
+    uses:
+      - to: radio-group
+    source:
+      - platform: react
+        href: ../../src/components/Radio/Radio.tsx
+    imports:
+      - platform: react
+        code: "import { RadioItem } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/radio-item.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: state
+        kind: boolean
+        id: checked
+        description: Selected. Driven by the group's value.
+      - traitType: state
+        kind: boolean
+        id: disabled
+        description: Non-interactive.
+
+  - kind: component
+    id: select
+    name: Select
+    description: Single-select dropdown with a flat or grouped option list.
+    metadata:
+      tags: [forms]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use when the options are too many to show as radio items, or when the field sits in a dense form.
+          - level: should-not
+            statement: Do not use for multiple selection. This component is single-select only.
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: Provide a visible label. Placeholder is not a label.
+            checks:
+              - kind: manual
+          - level: must
+            refs:
+              - to: shared-a11y#keyboard-operable
+                rel: same-as
+    uses:
+      - to: color.black
+      - to: color.accent
+      - to: font.body
+      - to: radius.md
+    alternatives:
+      - to: radio-group
+    refs:
+      - href: ../../src/stories/components/Select.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Select/Select.tsx
+      - href: ../../src/components/Select/Select.module.css
+    imports:
+      - platform: react
+        code: "import { Select } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/select.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: state
+        kind: boolean
+        id: open
+        description: Popup is visible.
+      - traitType: state
+        kind: boolean
+        id: disabled
+        description: Non-interactive.
+
+  - kind: component
+    id: accordion
+    name: Accordion
+    description: Stack of independently collapsible panels.
+    metadata:
+      tags: [disclosure]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: >-
+              Use for a list of sections the person may open in any combination,
+              like the home page Select Projects / Work Experience / Speaking list.
+          - level: should-not
+            statement: Do not use when only one panel should be open at a time — this accordion is not exclusive.
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: Give every item a stable unique id.
+            checks:
+              - kind: manual
+          - level: must
+            refs:
+              - to: shared-a11y#keyboard-operable
+                rel: same-as
+      - kind: guidelines
+        for: agent
+        items:
+          - level: must
+            statement: >-
+              `title` and `content` are React nodes. Rich children (links, lists)
+              are allowed — that is how the live home page accordion works.
+            checks:
+              - kind: manual
+    uses:
+      - to: font.body
+      - to: font.heading
+      - to: color.gray-light
+    refs:
+      - href: ../../src/stories/components/Accordion.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Accordion/Accordion.tsx
+      - href: ../../src/components/Accordion/Accordion.module.css
+    imports:
+      - platform: react
+        code: "import { Accordion } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/accordion.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: state
+        kind: boolean
+        id: open
+        description: A panel is expanded. Each item owns this independently.
+
+  - kind: component
+    id: dialog
+    name: Dialog
+    description: Modal window over the page that asks for a decision before the person can continue.
+    metadata:
+      tags: [overlay]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use when the person must complete or dismiss a task before going back to the page.
+          - level: should-not
+            statement: Do not use for a short hover explanation — that is Tooltip.
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: Always pass a title. It is the accessible name of the dialog.
+            checks:
+              - kind: manual
+          - level: must
+            statement: >-
+              Include a visible close control, or set `showClose` and provide an
+              equivalent action in the footer.
+            checks:
+              - kind: manual
+            refs:
+              - to: shared-a11y#no-keyboard-trap
+                rel: same-as
+          - level: should
+            statement: Put the primary Button last in footer. Use a secondary Button for dismiss.
+      - kind: guidelines
+        for: agent
+        items:
+          - level: must
+            statement: >-
+              Pass a Button (or a Button rendered as a link) as `trigger`.
+              Do not invent a custom opener.
+            checks:
+              - kind: manual
+    uses:
+      - to: button
+      - to: surface.page
+      - to: font.heading
+      - to: font.body
+    alternatives:
+      - to: tooltip
+    refs:
+      - href: ../../src/stories/components/Dialog.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Dialog/Dialog.tsx
+      - href: ../../src/components/Dialog/Dialog.module.css
+    imports:
+      - platform: react
+        code: "import { Dialog } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/dialog.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: variant
+        kind: boolean
+        id: showClose
+        description: Header close button. Default true.
+      - traitType: state
+        kind: boolean
+        id: open
+        description: Dialog is visible and focus-trapped.
+
+  - kind: component
+    id: tabs
+    name: Tabs
+    description: Switches between related panels in place.
+    metadata:
+      tags: [navigation]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use to switch between views of the same subject without leaving the page.
+          - level: should-not
+            statement: Do not use tabs for a linear wizard or for content that should be compared side by side.
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: Each item needs a unique value. Labels are React nodes.
+            checks:
+              - kind: manual
+          - level: must
+            refs:
+              - to: shared-a11y#keyboard-operable
+                rel: same-as
+    uses:
+      - to: color.black
+      - to: font.body
+    refs:
+      - href: ../../src/stories/components/Tabs.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Tabs/Tabs.tsx
+      - href: ../../src/components/Tabs/Tabs.module.css
+    imports:
+      - platform: react
+        code: "import { Tabs } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/tabs.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: state
+        kind: boolean
+        id: selected
+        description: The active tab. Driven by `value` / `defaultValue`.
+      - traitType: state
+        kind: boolean
+        id: disabled
+        description: A tab in `items` can be disabled.
+
+  - kind: component
+    id: switch
+    name: Switch
+    description: Immediate on/off toggle for a single setting.
+    metadata:
+      tags: [forms]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use for a setting that takes effect immediately.
+          - level: should-not
+            statement: Do not use for a choice that is submitted with a form — that is Checkbox.
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: Give every switch a visible label.
+            checks:
+              - kind: manual
+    uses:
+      - to: color.black
+      - to: color.gray
+      - to: font.body
+    alternatives:
+      - to: checkbox
+    refs:
+      - href: ../../src/stories/components/Switch.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Switch/Switch.tsx
+      - href: ../../src/components/Switch/Switch.module.css
+    imports:
+      - platform: react
+        code: "import { Switch } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/switch.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: state
+        kind: boolean
+        id: checked
+        description: On. Track fills near-black.
+      - traitType: state
+        kind: boolean
+        id: disabled
+        description: Non-interactive.
+
+  - kind: component
+    id: slider
+    name: Slider
+    description: Chooses a numeric value, or a range, along a track.
+    metadata:
+      tags: [forms]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use when the value is easier to choose spatially than by typing.
+          - level: should
+            statement: >-
+              Keep `showOutput` on so the numeric value is visible, not only the
+              thumb position.
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            refs:
+              - to: shared-a11y#keyboard-operable
+                rel: same-as
+          - level: must
+            refs:
+              - to: shared-a11y#not-color-alone
+                rel: same-as
+    uses:
+      - to: color.black
+      - to: color.accent
+      - to: font.body
+    alternatives:
+      - to: number-field
+    refs:
+      - href: ../../src/stories/components/Slider.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Slider/Slider.tsx
+      - href: ../../src/components/Slider/Slider.module.css
+    imports:
+      - platform: react
+        code: "import { Slider } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/slider.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: variant
+        kind: boolean
+        id: showOutput
+        description: Show the current value next to the label. Default true.
+      - traitType: state
+        kind: boolean
+        id: disabled
+        description: Non-interactive.
+      - traitType: state
+        kind: boolean
+        id: dragging
+        description: Thumb is being moved. Highlight uses accent.
+
+  - kind: component
+    id: tooltip
+    name: Tooltip
+    description: Short clarifying text shown on hover or focus.
+    metadata:
+      tags: [overlay]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use for a short clarification of a control the person can already see.
+          - level: should-not
+            statement: Do not use for a task that needs a title, body, and actions — that is Dialog.
+          - level: must-not
+            statement: Do not put essential information only in a tooltip. It must also exist in the UI.
+            checks:
+              - kind: manual
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            refs:
+              - to: shared-a11y#dismissible-hover-content
+                rel: same-as
+          - level: must
+            statement: >-
+              `children` must be a single React element (the trigger), not a
+              string or fragment.
+            checks:
+              - kind: manual
+      - kind: guidelines
+        for: agent
+        items:
+          - level: must
+            statement: >-
+              Pass a Button as `children` unless the trigger is already a
+              focusable control.
+            checks:
+              - kind: manual
+    uses:
+      - to: button
+      - to: surface.inverse
+      - to: text.default
+    alternatives:
+      - to: dialog
+    refs:
+      - href: ../../src/stories/components/Tooltip.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Tooltip/Tooltip.tsx
+      - href: ../../src/components/Tooltip/Tooltip.module.css
+    imports:
+      - platform: react
+        code: "import { Tooltip } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/tooltip.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: variant
+        kind: enum
+        id: side
+        description: Preferred placement.
+        values:
+          - id: top
+            description: Default.
+          - id: bottom
+            description: Below the trigger.
+          - id: left
+            description: To the left.
+          - id: right
+            description: To the right.
+      - traitType: state
+        kind: boolean
+        id: open
+        description: Tooltip is visible.
+
+  - kind: component
+    id: number-field
+    name: Number Field
+    description: Numeric input with stepper buttons and optional drag-to-scrub on the label.
+    metadata:
+      tags: [forms]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use when the value is a number and steppers or scrubbing are useful.
+          - level: should-not
+            statement: Do not use for unconstrained text. That is Input.
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            refs:
+              - to: shared-a11y#keyboard-operable
+                rel: same-as
+          - level: should
+            statement: Set min and max when the domain is bounded.
+    uses:
+      - to: color.black
+      - to: color.accent
+      - to: font.body
+    alternatives:
+      - to: input
+      - to: slider
+    refs:
+      - href: ../../src/stories/components/NumberField.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/NumberField/NumberField.tsx
+      - href: ../../src/components/NumberField/NumberField.module.css
+    imports:
+      - platform: react
+        code: "import { NumberField } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/number-field.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: state
+        kind: boolean
+        id: disabled
+        description: Non-interactive.
+      - traitType: state
+        kind: boolean
+        id: focus
+        description: Accent focus ring on the input.
+
+  - kind: component
+    id: reveal
+    name: Reveal
+    description: Plays a one-time animation the first time the element scrolls into view.
+    metadata:
+      tags: [motion]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: "`rise` for text and lists, `lines` for headings, `mask` for images."
+          - level: should-not
+            statement: Do not use Reveal for essential motion that the person needs in order to understand the page.
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            refs:
+              - to: shared-a11y#reduced-motion
+                rel: same-as
+          - level: must
+            statement: >-
+              Content must remain visible if JavaScript never runs. The site
+              removes the `mw-js` class after a timeout so nothing stays hidden.
+            checks:
+              - kind: manual
+      - kind: guidelines
+        for: agent
+        items:
+          - level: must
+            statement: >-
+              On Astro/MDX pages, prefer `data-reveal` plus `initReveal()` over
+              wrapping everything in the React component.
+            checks:
+              - kind: manual
+          - level: must
+            statement: >-
+              For `lines`, pass plain text children. Nested markup will not
+              split into lines correctly.
+            checks:
+              - kind: manual
+    uses:
+      - to: motion.reveal-duration
+    refs:
+      - href: ../../src/stories/components/Reveal.stories.tsx
+        rel: demo
+        role: CSF story source
+    source:
+      - platform: react
+        href: ../../src/components/Reveal/Reveal.tsx
+      - href: ../../src/styles/reveal.css
+    imports:
+      - platform: react
+        code: "import { Reveal, initReveal } from 'mw-design-system';"
+        package: mw-design-system
+    specs:
+      - href: ./contracts/reveal.contract.json
+        role: DS Contracts
+    traits:
+      - traitType: variant
+        kind: enum
+        id: animation
+        description: Preset played on first intersection.
+        values:
+          - id: rise
+            description: Fade in while moving up. Default. Text and lists.
+          - id: lines
+            description: Words slide up out of a mask, line by line. Headings.
+          - id: mask
+            description: Wipe down while settling from a slight zoom. Images.
+          - id: none
+            description: No animation.
+      - traitType: state
+        kind: boolean
+        id: pending
+        description: In view of the observer, not yet revealed.
+      - traitType: state
+        kind: boolean
+        id: revealed
+        description: Animation has run. It does not replay.
+
+  - kind: entry
+    id: section-theme
+    name: Section theme
+    description: >-
+      Named background-plus-type pairing for full-bleed case-study bands
+      (`page`, `muted`, `gray`, `accent`, `inverse`, `inverse-strong`, `inverse-soft`).
+    metadata:
+      tags: [foundations, color]
+      status: {status: stable}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: must
+            statement: >-
+              Text, headings, and links inside a themed band come from that
+              theme. Do not override them with raw color tokens unless the
+              theme's contrast is wrong for the content.
+            checks:
+              - kind: manual
+          - level: should
+            statement: >-
+              Use a section theme on a Band (or `.mw-section[data-theme]`) when
+              a whole region needs a different surface, not on individual controls.
+    uses:
+      - to: surface.page
+      - to: surface.muted
+      - to: surface.inverse
+      - to: color.accent
+
+shared:
+  - id: shared-a11y
+    name: Shared Accessibility Rules
+    description: Cross-cutting accessibility rules, stated once and referenced from the entries they apply to.
+    sections:
+      - kind: guidelines
+        for: all
+        title: Perceivable
+        items:
+          - id: text-contrast
+            level: must
+            statement: >-
+              Text meets at least 4.5:1 against its background, or 3:1 at large text
+              (18pt / 14pt bold and larger).
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+                role: WCAG 2.2 SC 1.4.3 (AA)
+            checks:
+              - kind: manual
+          - id: not-color-alone
+            level: must
+            statement: Color is never the only means of conveying information. Pair it with text, an icon, or a value readout.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+                role: WCAG 2.2 SC 1.4.1 (A)
+            checks:
+              - kind: manual
+      - kind: guidelines
+        for: all
+        title: Operable
+        items:
+          - id: keyboard-operable
+            level: must
+            statement: Every function is reachable and operable from the keyboard alone.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+                role: WCAG 2.2 SC 2.1.1 (A)
+            checks:
+              - kind: manual
+          - id: no-keyboard-trap
+            level: must
+            statement: >-
+              Keyboard focus can always be moved away from a component using
+              standard keys. A modal documents how to leave it (Escape, close control).
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html
+                role: WCAG 2.2 SC 2.1.2 (A)
+            checks:
+              - kind: manual
+          - id: focus-visible
+            level: must
+            statement: A visible focus indicator is present on every focusable element.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html
+                role: WCAG 2.2 SC 2.4.7 (AA)
+            checks:
+              - kind: manual
+          - id: touch-target
+            level: must
+            statement: Pointer targets are at least 24×24 CSS pixels. Aim for 44×44 on touch-first surfaces.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+                role: WCAG 2.2 SC 2.5.8 (AA)
+            checks:
+              - kind: manual
+          - id: label-in-name
+            level: must
+            statement: An element's accessible name contains the text shown in its visible label, in the same order.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html
+                role: WCAG 2.2 SC 2.5.3 (A)
+            checks:
+              - kind: manual
+          - id: dismissible-hover-content
+            level: must
+            statement: Content shown on hover or focus can be dismissed without moving the pointer, stays visible while hovered, and persists until dismissed or no longer valid.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html
+                role: WCAG 2.2 SC 1.4.13 (AA)
+            checks:
+              - kind: manual
+          - id: reduced-motion
+            level: must
+            statement: >-
+              Non-essential motion is removed or substantially reduced under
+              `prefers-reduced-motion: reduce`.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+                role: WCAG 2.2 SC 2.3.3 (AAA), adopted here as a must
+            checks:
+              - kind: manual
+      - kind: guidelines
+        for: all
+        title: Understandable
+        items:
+          - id: error-identification
+            level: must
+            statement: A validation error names the field it belongs to and describes what to fix in text, not only by color.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html
+                role: WCAG 2.2 SC 3.3.1 (A)
+            checks:
+              - kind: manual
+          - id: native-semantics-first
+            level: should
+            statement: >-
+              Use the system component (and its native or Base UI element)
+              before a role on a `div`.
+            evidence:
+              - href: https://www.w3.org/TR/using-aria/
+                role: W3C Using ARIA, first rule of ARIA
+            checks:
+              - kind: manual
+    refs:
+      - href: https://www.w3.org/WAI/WCAG22/quickref/
+        rel: relates-to
+        role: WCAG 2.2 quick reference

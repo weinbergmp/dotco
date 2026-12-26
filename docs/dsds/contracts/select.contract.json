@@ -1,0 +1,48 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "select",
+  "component": "Select",
+  "description": "Single-select dropdown with a flat or grouped option list.",
+  "props": {
+    "properties": {
+      "label": {
+        "type": "string",
+        "description": "Visible field label."
+      },
+      "placeholder": {
+        "type": "string",
+        "default": "Select…",
+        "description": "Shown in the trigger when nothing is selected."
+      },
+      "value": {
+        "type": "string",
+        "description": "Controlled selected value."
+      },
+      "defaultValue": {
+        "type": "string",
+        "description": "Uncontrolled initial selected value."
+      },
+      "options": {
+        "type": "array",
+        "description": "Flat option list: `{ value, label, disabled? }[]`."
+      },
+      "groups": {
+        "type": "array",
+        "description": "Grouped option list: `{ label, options }[]`. Use instead of, or alongside, `options`."
+      },
+      "disabled": {
+        "type": "boolean",
+        "default": false
+      },
+      "required": {
+        "type": "boolean",
+        "default": false
+      },
+      "name": { "type": "string" },
+      "id": { "type": "string" },
+      "className": { "type": "string" }
+    },
+    "additionalProperties": false
+  },
+  "states": ["open", "hover", "focus", "disabled"]
+}

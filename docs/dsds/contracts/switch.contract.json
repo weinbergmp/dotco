@@ -1,0 +1,36 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "switch",
+  "component": "Switch",
+  "description": "Immediate on/off toggle for a single setting.",
+  "props": {
+    "properties": {
+      "label": {
+        "type": "string",
+        "description": "Visible label. Clicking it toggles the switch."
+      },
+      "checked": {
+        "type": "boolean",
+        "description": "Controlled on state."
+      },
+      "defaultChecked": {
+        "type": "boolean",
+        "default": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "default": false
+      },
+      "required": {
+        "type": "boolean",
+        "default": false
+      },
+      "name": { "type": "string" },
+      "value": { "type": "string" },
+      "id": { "type": "string" },
+      "className": { "type": "string" }
+    },
+    "additionalProperties": false
+  },
+  "states": ["checked", "hover", "focus", "disabled"]
+}

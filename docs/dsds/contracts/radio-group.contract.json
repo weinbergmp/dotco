@@ -1,0 +1,46 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "radio-group",
+  "component": "Radio Group",
+  "description": "Exclusive choice group. Owns selection state for its Radio Items.",
+  "props": {
+    "properties": {
+      "label": {
+        "type": "string",
+        "description": "Group legend shown above the items."
+      },
+      "value": {
+        "type": "string",
+        "description": "Controlled selected value."
+      },
+      "defaultValue": {
+        "type": "string",
+        "description": "Uncontrolled initial selected value."
+      },
+      "orientation": {
+        "type": "string",
+        "enum": ["vertical", "horizontal"],
+        "default": "vertical"
+      },
+      "disabled": {
+        "type": "boolean",
+        "default": false
+      },
+      "required": {
+        "type": "boolean",
+        "default": false
+      },
+      "name": { "type": "string" },
+      "className": { "type": "string" }
+    },
+    "additionalProperties": false
+  },
+  "slots": [
+    {
+      "name": "children",
+      "description": "One or more Radio Item components.",
+      "a11y": { "required": true }
+    }
+  ],
+  "states": ["disabled"]
+}

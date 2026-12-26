@@ -1,0 +1,118 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "color": {
+    "white": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100%)",
+      "$description": "Pure white. Page background and inverse text."
+    },
+    "gray-light": {
+      "$type": "color",
+      "$value": "hsl(0 0% 87%)",
+      "$description": "Light gray. Muted surfaces, accordion fills, card backgrounds."
+    },
+    "gray": {
+      "$type": "color",
+      "$value": "hsl(0 0% 75%)",
+      "$description": "Mid gray. Borders, disabled chrome, muted text on inverse."
+    },
+    "black": {
+      "$type": "color",
+      "$value": "hsl(0 2% 13%)",
+      "$description": "Near-black. Default text, primary button fill, inverse surfaces."
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "hsl(223 62% 39%)",
+      "$description": "Deep indigo. Links, focus rings, primary hover, accent bands."
+    },
+    "accent-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100%)",
+      "$description": "Text on accent fills."
+    }
+  },
+  "surface": {
+    "page": {
+      "$type": "color",
+      "$value": "{color.white}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.gray-light}"
+    },
+    "gray": {
+      "$type": "color",
+      "$value": "{color.gray}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.accent}"
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{color.black}"
+    }
+  },
+  "text": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.black}"
+    },
+    "on-inverse": {
+      "$type": "color",
+      "$value": "{color.white}"
+    },
+    "muted-on-inverse": {
+      "$type": "color",
+      "$value": "{color.gray}"
+    }
+  },
+  "font": {
+    "heading": {
+      "$type": "fontFamily",
+      "$value": ["Instrument Serif", "Georgia", "serif"]
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": ["Almarai", "Arial", "sans-serif"]
+    }
+  },
+  "font-size": {
+    "md": {
+      "$type": "dimension",
+      "$value": "1rem"
+    }
+  },
+  "space": {
+    "4": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Four steps on the 4px base scale. Default component padding and gap."
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "6px"
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "9999px"
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "$value": "400ms"
+    },
+    "reveal-duration": {
+      "$type": "duration",
+      "$value": "700ms"
+    }
+  }
+}

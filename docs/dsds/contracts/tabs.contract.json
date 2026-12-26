@@ -1,0 +1,26 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "tabs",
+  "component": "Tabs",
+  "description": "Switches between related panels in place.",
+  "props": {
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Tabs to render. Each item is `{ value, label, content, disabled? }`. Values must be unique."
+      },
+      "value": {
+        "type": "string",
+        "description": "Controlled selected tab value."
+      },
+      "defaultValue": {
+        "type": "string",
+        "description": "Uncontrolled initial tab. Defaults to the first item's value."
+      },
+      "className": { "type": "string" }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "states": ["selected", "disabled", "focus"]
+}

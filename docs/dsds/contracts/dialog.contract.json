@@ -1,0 +1,50 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "dialog",
+  "component": "Dialog",
+  "description": "Modal window over the page that asks for a decision before the person can continue.",
+  "props": {
+    "properties": {
+      "open": {
+        "type": "boolean",
+        "description": "Controlled open state."
+      },
+      "defaultOpen": {
+        "type": "boolean",
+        "default": false,
+        "description": "Uncontrolled initial open state."
+      },
+      "showClose": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show the default header close button. Always expose another way to dismiss if this is false."
+      }
+    },
+    "additionalProperties": false
+  },
+  "slots": [
+    {
+      "name": "trigger",
+      "description": "Element that opens the dialog. Pass a Button.",
+      "a11y": { "role": "button" }
+    },
+    {
+      "name": "title",
+      "description": "Dialog heading. Mapped to Dialog Title.",
+      "a11y": { "required": true }
+    },
+    {
+      "name": "description",
+      "description": "Supporting copy under the title."
+    },
+    {
+      "name": "children",
+      "description": "Main body content."
+    },
+    {
+      "name": "footer",
+      "description": "Action row. Put the primary Button last."
+    }
+  ],
+  "states": ["open"]
+}

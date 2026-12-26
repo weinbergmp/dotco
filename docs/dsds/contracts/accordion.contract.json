@@ -1,0 +1,18 @@
+{
+  "$schema": "https://knapsack-oss.github.io/design-system-contract/schemas/v0/component.contract.schema.json",
+  "contractId": "accordion",
+  "component": "Accordion",
+  "description": "Stack of independently collapsible panels.",
+  "props": {
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Panels to render. Each item is `{ id, title, content, defaultOpen? }`. Ids must be unique. Multiple panels may be open at once."
+      },
+      "className": { "type": "string" }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "states": ["open"]
+}
